@@ -1,0 +1,192 @@
+{
+  "countryCode": "gb",
+  "source": "UK Government - Prepare for Emergencies (gov.uk), Ready.gov",
+  "rules": [
+    { "id": "ess_water", "category": "essentials", "title": "Drinking water",
+      "description": "Store at least {{waterLitres}} litres of water (3L per person per day for 3 days).",
+      "source": "UK Gov - Prepare for Emergencies" },
+    { "id": "ess_food", "category": "essentials", "title": "Non-perishable food",
+      "description": "3 days of non-perishable food for {{householdSize}} people, plus a manual tin opener.",
+      "source": "UK Gov - Prepare for Emergencies" },
+    { "id": "ess_torch", "category": "essentials", "title": "Torch and spare batteries",
+      "description": "A battery or wind-up torch for each household member.",
+      "source": "UK Gov - Prepare for Emergencies" },
+    { "id": "ess_radio", "category": "essentials", "title": "Battery or wind-up radio",
+      "description": "For official updates if mobile networks and power are down.",
+      "source": "UK Gov - Prepare for Emergencies" },
+    { "id": "ess_power_bank", "category": "essentials", "title": "Portable phone charger / power bank",
+      "description": "Fully charged, kept with your kit, to keep phones usable during outages.",
+      "source": "Ready.gov" },
+    { "id": "ess_first_aid", "category": "essentials", "title": "First aid kit",
+      "description": "A stocked first aid kit, checked and restocked twice a year.",
+      "source": "Ready.gov" },
+    { "id": "ess_warm_clothes", "category": "essentials", "title": "Warm clothing and blankets",
+      "description": "Weatherproof clothing and blankets for everyone in the household.",
+      "source": "UK Gov - Prepare for Emergencies" },
+    { "id": "ess_whistle", "category": "essentials", "title": "Whistle",
+      "description": "To signal for help if needed.",
+      "source": "Ready.gov" },
+
+    { "id": "doc_grab_folder", "category": "documents", "title": "Grab-bag document folder",
+      "description": "Copies of ID, insurance policies and bank details in a waterproof folder.",
+      "source": "UK Gov - Prepare for Emergencies" },
+    { "id": "doc_contacts", "category": "documents", "title": "Emergency contact list",
+      "description": "Written list of family, GP and utility contacts, not reliant on a phone.",
+      "source": "Ready.gov" },
+    { "id": "doc_cash", "category": "documents", "title": "Emergency cash",
+      "description": "Small amount of cash in case card payments are unavailable.",
+      "source": "UK Gov - Prepare for Emergencies" },
+
+    { "id": "med_kit", "category": "medical", "title": "Medical supplies kit",
+      "description": "Spare essential medical supplies kept with your emergency kit.",
+      "source": "Ready.gov",
+      "when": { "any": [
+        { "field": "medicalNeeds", "op": "notEmpty" },
+        { "field": "hasElderly", "op": "isTrue" }
+      ] } },
+    { "id": "med_prescriptions", "category": "medical", "title": "Spare prescription medication",
+      "description": "At least a week's supply, rotated so it doesn't expire.",
+      "source": "Ready.gov",
+      "when": { "all": [
+        { "field": "medicalNeeds", "op": "contains", "value": "prescriptionMeds" }
+      ] } },
+    { "id": "med_mobility", "category": "medical", "title": "Mobility aid backup plan",
+      "description": "Plan for an alternative mobility aid or assistance if yours is unavailable.",
+      "source": "UK Gov - Prepare for Emergencies",
+      "when": { "all": [
+        { "field": "medicalNeeds", "op": "contains", "value": "mobilityAid" }
+      ] } },
+    { "id": "med_oxygen", "category": "medical", "title": "Backup power for medical equipment",
+      "description": "Battery backup or evacuation plan for oxygen/ventilator equipment during a power cut.",
+      "source": "UK Gov - Prepare for Emergencies",
+      "when": { "all": [
+        { "field": "medicalNeeds", "op": "contains", "value": "oxygenOrVentilator" }
+      ] } },
+    { "id": "med_allergy", "category": "medical", "title": "Allergy medication and alert card",
+      "description": "Spare allergy medication (e.g. antihistamines, auto-injector) and a medical alert card.",
+      "source": "Ready.gov",
+      "when": { "all": [
+        { "field": "medicalNeeds", "op": "contains", "value": "allergies" }
+      ] } },
+    { "id": "med_elderly_support", "category": "medical", "title": "Elderly household support plan",
+      "description": "Check on hearing aids, glasses and spare batteries for elderly household members.",
+      "source": "UK Gov - Prepare for Emergencies",
+      "when": { "all": [
+        { "field": "hasElderly", "op": "isTrue" }
+      ] } },
+
+    { "id": "child_supplies", "category": "children", "title": "Nappies, formula and baby supplies",
+      "description": "3 days of nappies, formula/food and comfort items for infants.",
+      "source": "Ready.gov",
+      "when": { "all": [
+        { "field": "hasInfants", "op": "isTrue" }
+      ] } },
+    { "id": "child_comfort", "category": "children", "title": "Comfort items and activities",
+      "description": "A favourite toy, book or game to reduce stress for children during an emergency.",
+      "source": "Ready.gov",
+      "when": { "all": [
+        { "field": "hasChildren", "op": "isTrue" }
+      ] } },
+    { "id": "child_contact_card", "category": "children", "title": "Child ID and contact card",
+      "description": "A card with your child's name and an emergency contact, in case you are separated.",
+      "source": "UK Gov - Prepare for Emergencies",
+      "when": { "all": [
+        { "field": "hasChildren", "op": "isTrue" }
+      ] } },
+
+    { "id": "pet_food_water", "category": "pets", "title": "Pet food and water",
+      "description": "3 days of food and water for each pet, with bowls.",
+      "source": "Ready.gov",
+      "when": { "all": [
+        { "field": "pets", "op": "notEmpty" }
+      ] } },
+    { "id": "pet_carrier", "category": "pets", "title": "Pet carrier or lead",
+      "description": "A secure carrier or lead/harness so pets can be evacuated quickly.",
+      "source": "Ready.gov",
+      "when": { "all": [
+        { "field": "pets", "op": "notEmpty" }
+      ] } },
+    { "id": "pet_records", "category": "pets", "title": "Pet medical records and microchip details",
+      "description": "Vaccination records and microchip/ID details in your document folder.",
+      "source": "Ready.gov",
+      "when": { "all": [
+        { "field": "pets", "op": "notEmpty" }
+      ] } },
+    { "id": "pet_small_animal", "category": "pets", "title": "Small animal travel cage",
+      "description": "A ventilated travel cage for small animals or birds.",
+      "source": "Ready.gov",
+      "when": { "any": [
+        { "field": "pets", "op": "contains", "value": "smallAnimal" },
+        { "field": "pets", "op": "contains", "value": "bird" }
+      ] } },
+
+    { "id": "trans_fuel", "category": "transport", "title": "Keep fuel tank at least half full",
+      "description": "Fuel stations may lose power; keep your vehicle ready to move.",
+      "source": "UK Gov - Prepare for Emergencies",
+      "when": { "all": [
+        { "field": "hasVehicle", "op": "isTrue" }
+      ] } },
+    { "id": "trans_car_kit", "category": "transport", "title": "Car emergency kit",
+      "description": "Blanket, torch, water and a first aid kit kept in the vehicle.",
+      "source": "Ready.gov",
+      "when": { "all": [
+        { "field": "hasVehicle", "op": "isTrue" }
+      ] } },
+    { "id": "trans_rural_access", "category": "transport", "title": "Alternative route plan",
+      "description": "Know alternative routes in case roads are blocked or flooded - rural access roads can close quickly.",
+      "source": "UK Gov - Prepare for Emergencies",
+      "when": { "all": [
+        { "field": "propertyType", "op": "equals", "value": "rural" }
+      ] } },
+
+    { "id": "dis_flood_bags", "category": "disasterSpecific", "title": "Flood sandbags / door barriers",
+      "description": "Sandbags or flood barriers ready to deploy, and know your local flood warnings.",
+      "source": "UK Gov - Prepare for Emergencies",
+      "when": { "any": [
+        { "field": "disasterConcerns", "op": "contains", "value": "flood" },
+        { "field": "propertyType", "op": "equals", "value": "rural" }
+      ] } },
+    { "id": "dis_flood_valuables", "category": "disasterSpecific", "title": "Move valuables and electrics upstairs",
+      "description": "Plan to move valuables, electrics and important documents above likely flood level.",
+      "source": "UK Gov - Prepare for Emergencies",
+      "when": { "all": [
+        { "field": "disasterConcerns", "op": "contains", "value": "flood" }
+      ] } },
+    { "id": "dis_storm_secure", "category": "disasterSpecific", "title": "Secure loose outdoor items",
+      "description": "Garden furniture, bins and other loose items secured before high winds.",
+      "source": "UK Gov - Prepare for Emergencies",
+      "when": { "all": [
+        { "field": "disasterConcerns", "op": "contains", "value": "storm" }
+      ] } },
+    { "id": "dis_wildfire_plan", "category": "disasterSpecific", "title": "Wildfire evacuation plan",
+      "description": "Know two evacuation routes away from your property and a meeting point.",
+      "source": "Ready.gov",
+      "when": { "all": [
+        { "field": "disasterConcerns", "op": "contains", "value": "wildfire" }
+      ] } },
+    { "id": "dis_power_outage", "category": "disasterSpecific", "title": "Power outage essentials",
+      "description": "Battery lanterns, a corded (non-cordless) landline phone, and a plan for refrigerated medication.",
+      "source": "UK Gov - Prepare for Emergencies",
+      "when": { "all": [
+        { "field": "disasterConcerns", "op": "contains", "value": "powerOutage" }
+      ] } },
+    { "id": "dis_heat_plan", "category": "disasterSpecific", "title": "Extreme heat plan",
+      "description": "Know your nearest cool space, keep extra water, and check on vulnerable neighbours.",
+      "source": "UK Gov - Prepare for Emergencies",
+      "when": { "all": [
+        { "field": "disasterConcerns", "op": "contains", "value": "extremeHeat" }
+      ] } },
+    { "id": "dis_cold_plan", "category": "disasterSpecific", "title": "Extreme cold / snow kit",
+      "description": "Extra blankets, de-icer, a shovel, and a plan for heating if the power fails.",
+      "source": "UK Gov - Prepare for Emergencies",
+      "when": { "all": [
+        { "field": "disasterConcerns", "op": "contains", "value": "extremeCold" }
+      ] } },
+    { "id": "dis_earthquake_plan", "category": "disasterSpecific", "title": "Drop, Cover, Hold On plan",
+      "description": "Practice Drop, Cover and Hold On, and secure heavy furniture to walls.",
+      "source": "Ready.gov",
+      "when": { "all": [
+        { "field": "disasterConcerns", "op": "contains", "value": "earthquake" }
+      ] } }
+  ]
+}
