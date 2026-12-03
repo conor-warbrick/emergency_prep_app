@@ -53,7 +53,7 @@ class _ScenarioQuizScreenState extends State<ScenarioQuizScreen> {
   Widget build(BuildContext context) {
     if (_finished) {
       return Scaffold(
-        appBar: PhoneHeader(onBack: () => Navigator.of(context).pop()),
+        appBar: PhoneHeader(onBack: () => Navigator.of(context).pop(), showHome: true),
         body: SafeArea(
           top: false,
           child: Padding(
@@ -81,7 +81,7 @@ class _ScenarioQuizScreenState extends State<ScenarioQuizScreen> {
     }
 
     return Scaffold(
-      appBar: PhoneHeader(onBack: () => Navigator.of(context).pop()),
+      appBar: PhoneHeader(onBack: () => Navigator.of(context).pop(), showHome: true),
       body: SafeArea(
         top: false,
         child: Padding(

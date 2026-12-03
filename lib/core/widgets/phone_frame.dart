@@ -1,6 +1,7 @@
 import 'dart:ui';
 
 import 'package:flutter/material.dart';
+import 'package:qr_flutter/qr_flutter.dart';
 
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
@@ -9,6 +10,7 @@ import 'app_logo.dart';
 const _kPhoneWidth = 390.0;
 const _kPhoneHeight = 844.0;
 const _kWideBreakpoint = 560.0;
+const _kAppUrl = 'https://conor-warbrick.github.io/emergency_prep_app/';
 
 /// On wide (desktop/tablet web) viewports, renders [child] inside a
 /// mocked-up phone body on a brand-gradient backdrop. On narrow viewports
@@ -94,8 +96,45 @@ class _Brand extends StatelessWidget {
             'From what if to what now — a calm plan for every household, built in minutes.',
             style: AppTheme.body.copyWith(color: Colors.white70, fontSize: 15, height: 1.4),
           ),
+          const SizedBox(height: 32),
+          const _QrCard(),
         ],
       ),
+    );
+  }
+}
+
+/// Desktop-only prompt to open the app on a phone. Never shown in the
+/// narrow-viewport branch of [PhoneFrame], so it doesn't appear on phones.
+class _QrCard extends StatelessWidget {
+  const _QrCard();
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.center,
+      children: [
+        Container(
+          padding: const EdgeInsets.all(10),
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(10),
+          ),
+          child: QrImageView(
+            data: _kAppUrl,
+            size: 96,
+            backgroundColor: Colors.white,
+            gapless: false,
+          ),
+        ),
+        const SizedBox(width: 16),
+        Expanded(
+          child: Text(
+            'Scan to open ReadyTogether on your phone.',
+            style: AppTheme.body.copyWith(color: Colors.white70, fontSize: 13, height: 1.4),
+          ),
+        ),
+      ],
     );
   }
 }

@@ -33,7 +33,7 @@ class _PlanScreenState extends ConsumerState<PlanScreen> {
     final area = profile.area.trim().isEmpty ? 'your area' : profile.area.trim();
 
     return Scaffold(
-      appBar: PhoneHeader(onBack: () => Navigator.of(context).pop()),
+      appBar: PhoneHeader(onBack: () => Navigator.of(context).pop(), showHome: true),
       body: SafeArea(
         top: false,
         child: ListView(

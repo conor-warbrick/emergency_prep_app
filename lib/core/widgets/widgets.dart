@@ -7,10 +7,15 @@ import 'app_logo.dart';
 /// Header bar ported from `.phone-header`: optional back button, brand mark
 /// + wordmark, and a mono badge (e.g. "SETUP 1/2", "DEMO").
 class PhoneHeader extends StatelessWidget implements PreferredSizeWidget {
-  const PhoneHeader({super.key, this.onBack, this.badge});
+  const PhoneHeader({super.key, this.onBack, this.badge, this.showHome = false});
 
   final VoidCallback? onBack;
   final String? badge;
+
+  /// Shows a button that pops every route back to the dashboard. Set this on
+  /// any screen that isn't the home screen itself, so users are never stuck
+  /// more than one tap away from the dashboard.
+  final bool showHome;
 
   @override
   Size get preferredSize => const Size.fromHeight(66);
@@ -42,6 +47,8 @@ class PhoneHeader extends StatelessWidget implements PreferredSizeWidget {
               ),
             ),
             const Spacer(),
+            if (showHome) _HomeButton(onTap: () => Navigator.of(context).popUntil((r) => r.isFirst)),
+            if (showHome && badge != null) const SizedBox(width: 8),
             if (badge != null)
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 5),
@@ -78,6 +85,28 @@ class _BackButton extends StatelessWidget {
           borderRadius: BorderRadius.circular(6),
         ),
         child: const Icon(Icons.arrow_back, size: 18, color: Color(0xFF514762)),
+      ),
+    );
+  }
+}
+
+class _HomeButton extends StatelessWidget {
+  const _HomeButton({required this.onTap});
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(6),
+      child: Container(
+        width: 35,
+        height: 35,
+        decoration: BoxDecoration(
+          border: Border.all(color: const Color(0xFFE8E2ED)),
+          borderRadius: BorderRadius.circular(6),
+        ),
+        child: const Icon(Icons.home_outlined, size: 18, color: Color(0xFF514762)),
       ),
     );
   }

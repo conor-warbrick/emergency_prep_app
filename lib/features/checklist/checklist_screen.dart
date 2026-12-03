@@ -26,7 +26,7 @@ class ChecklistScreen extends ConsumerWidget {
     final profile = LocalStore.loadProfile() ?? const UserProfile();
 
     return Scaffold(
-      appBar: const PhoneHeader(),
+      appBar: PhoneHeader(onBack: () => Navigator.of(context).pop(), showHome: true),
       body: itemsAsync.when(
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (e, st) => Center(child: Text('Could not load checklist: $e')),

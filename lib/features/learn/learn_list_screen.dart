@@ -17,7 +17,7 @@ class LearnListScreen extends ConsumerWidget {
     final quizzesAsync = ref.watch(quizzesProvider);
 
     return Scaffold(
-      appBar: PhoneHeader(onBack: () => Navigator.of(context).pop()),
+      appBar: PhoneHeader(onBack: () => Navigator.of(context).pop(), showHome: true),
       body: SafeArea(
         top: false,
         child: ListView(

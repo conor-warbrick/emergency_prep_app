@@ -19,6 +19,7 @@ dependencies:
   timezone: ^0.9.3
   google_fonts: ^6.2.1
   add_2_calendar: ^3.0.1
+  qr_flutter: ^4.1.0
 
 dev_dependencies:
   flutter_test:

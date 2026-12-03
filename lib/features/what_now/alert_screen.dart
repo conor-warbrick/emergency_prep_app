@@ -17,7 +17,11 @@ class AlertScreen extends ConsumerWidget {
     final area = (profile?.area.trim().isNotEmpty ?? false) ? profile!.area.trim() : 'your area';
 
     return Scaffold(
-      appBar: PhoneHeader(onBack: () => Navigator.of(context).pop(), badge: 'DEMO ALERT · NOT LIVE'),
+      appBar: PhoneHeader(
+        onBack: () => Navigator.of(context).pop(),
+        badge: 'DEMO ALERT · NOT LIVE',
+        showHome: true,
+      ),
       body: SafeArea(
         top: false,
         child: Padding(

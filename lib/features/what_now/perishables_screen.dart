@@ -23,7 +23,7 @@ class PerishablesScreen extends ConsumerWidget {
         .toList();
 
     return Scaffold(
-      appBar: PhoneHeader(onBack: () => Navigator.of(context).pop()),
+      appBar: PhoneHeader(onBack: () => Navigator.of(context).pop(), showHome: true),
       body: SafeArea(
         top: false,
         child: ListView(
