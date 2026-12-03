@@ -38,7 +38,7 @@ class EmergencyPrepApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'ReadyTogether',
+      title: 'What Now.',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light,
       builder: (context, child) => PhoneFrame(child: child!),

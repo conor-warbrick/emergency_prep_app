@@ -53,7 +53,7 @@ class PerishablesScreen extends ConsumerWidget {
     await _addToCalendar(
       context,
       title: 'Check your emergency kit',
-      description: 'Review your ReadyTogether checklist and replace anything that has expired.',
+      description: 'Review your What Now. checklist and replace anything that has expired.',
       date: date,
     );
   }
@@ -116,7 +116,7 @@ class _PerishableRow extends ConsumerWidget {
                   onPressed: () => _addToCalendar(
                     context,
                     title: 'Replace: ${item.title}',
-                    description: 'ReadyTogether reminder: this item expires today.',
+                    description: 'What Now. reminder: this item expires today.',
                     date: item.expiryDate!,
                   ),
                   icon: const Icon(Icons.event_available_outlined, size: 16),

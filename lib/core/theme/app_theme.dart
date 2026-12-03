@@ -3,15 +3,16 @@ import 'package:google_fonts/google_fonts.dart';
 
 import 'app_colors.dart';
 
-/// Theme ported from `readytogether/src/index.css`: paper background, ink
-/// text, accent purple actions, Space Grotesk display / DM Sans body /
-/// IBM Plex Mono mono-kicker labels.
+/// Theme ported from the Figma "What Now." design (`what-now.css`): paper
+/// background, ink text, accent purple actions, Space Grotesk display /
+/// DM Sans body / IBM Plex Mono mono-kicker labels. A warm "crisis" variant
+/// mirrors Figma's dark incident theme for the alert/plan/offline-pack flow.
 class AppTheme {
   AppTheme._();
 
   static TextStyle get display => GoogleFonts.spaceGrotesk(
         fontWeight: FontWeight.w700,
-        letterSpacing: -1.1,
+        letterSpacing: -0.9,
         color: AppColors.ink,
       );
 
@@ -23,72 +24,95 @@ class AppTheme {
         color: AppColors.accentDark,
       );
 
-  static ThemeData get light {
+  static ThemeData get light => _build(
+        bg: AppColors.paper,
+        panel: AppColors.panel,
+        ink: AppColors.ink,
+        muted: AppColors.muted,
+        line: AppColors.line,
+        accent: AppColors.accent,
+      );
+
+  static ThemeData get crisis => _build(
+        bg: AppColors.crisisBg,
+        panel: AppColors.crisisPanel,
+        ink: AppColors.crisisInk,
+        muted: AppColors.crisisMuted,
+        line: AppColors.crisisLine,
+        accent: AppColors.crisisAccent,
+      );
+
+  static ThemeData _build({
+    required Color bg,
+    required Color panel,
+    required Color ink,
+    required Color muted,
+    required Color line,
+    required Color accent,
+  }) {
     final base = ThemeData(
       useMaterial3: true,
       colorScheme: ColorScheme.fromSeed(
-        seedColor: AppColors.accent,
-        primary: AppColors.accent,
-        surface: AppColors.paper,
+        seedColor: accent,
+        primary: accent,
+        surface: bg,
       ),
-      scaffoldBackgroundColor: AppColors.paper,
+      scaffoldBackgroundColor: bg,
       fontFamily: GoogleFonts.dmSans().fontFamily,
     );
 
     return base.copyWith(
-      textTheme: base.textTheme
-          .apply(bodyColor: AppColors.ink, displayColor: AppColors.ink)
-          .copyWith(
-            headlineMedium: display.copyWith(fontSize: 26),
-            headlineSmall: display.copyWith(fontSize: 21),
-            titleLarge: display.copyWith(fontSize: 18),
-            bodyMedium: body.copyWith(fontSize: 14, color: AppColors.muted),
-            labelSmall: mono.copyWith(fontSize: 11),
+      textTheme: base.textTheme.apply(bodyColor: ink, displayColor: ink).copyWith(
+            headlineMedium: display.copyWith(fontSize: 26, color: ink),
+            headlineSmall: display.copyWith(fontSize: 21, color: ink),
+            titleLarge: display.copyWith(fontSize: 18, color: ink),
+            bodyMedium: body.copyWith(fontSize: 14, color: muted),
+            labelSmall: mono.copyWith(fontSize: 11, color: accent),
           ),
       appBarTheme: AppBarTheme(
-        backgroundColor: AppColors.paper,
-        foregroundColor: AppColors.ink,
+        backgroundColor: bg,
+        foregroundColor: ink,
         centerTitle: false,
         elevation: 0,
       ),
       cardTheme: CardThemeData(
-        color: AppColors.panel,
+        color: panel,
         elevation: 0,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(8),
-          side: const BorderSide(color: AppColors.line),
+          borderRadius: BorderRadius.circular(10),
+          side: BorderSide(color: line),
         ),
       ),
-      progressIndicatorTheme: const ProgressIndicatorThemeData(color: AppColors.accent),
+      progressIndicatorTheme: ProgressIndicatorThemeData(color: accent),
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(
-          backgroundColor: AppColors.accent,
-          foregroundColor: Colors.white,
-          minimumSize: const Size.fromHeight(52),
+          backgroundColor: accent,
+          foregroundColor: panel,
+          minimumSize: const Size.fromHeight(45),
           elevation: 0,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
           textStyle: GoogleFonts.dmSans(fontWeight: FontWeight.w600, fontSize: 16),
         ),
       ),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
-        fillColor: AppColors.panel,
-        hintStyle: body.copyWith(color: AppColors.muted),
-        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+        fillColor: panel,
+        hintStyle: body.copyWith(color: muted),
+        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
         border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
-          borderSide: const BorderSide(color: AppColors.line),
+          borderRadius: BorderRadius.circular(7),
+          borderSide: BorderSide(color: line),
         ),
         enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
-          borderSide: const BorderSide(color: AppColors.line),
+          borderRadius: BorderRadius.circular(7),
+          borderSide: BorderSide(color: line),
         ),
         focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
-          borderSide: const BorderSide(color: AppColors.accent, width: 2),
+          borderRadius: BorderRadius.circular(7),
+          borderSide: BorderSide(color: accent, width: 2),
         ),
       ),
-      dividerTheme: const DividerThemeData(color: AppColors.line, thickness: 1),
+      dividerTheme: DividerThemeData(color: line, thickness: 1),
     );
   }
 }

@@ -38,10 +38,10 @@ class PhoneHeader extends StatelessWidget implements PreferredSizeWidget {
             Text.rich(
               TextSpan(
                 children: [
-                  TextSpan(text: 'ReadyTogether', style: AppTheme.display.copyWith(fontSize: 18)),
+                  TextSpan(text: 'What Now', style: AppTheme.display.copyWith(fontSize: 18)),
                   TextSpan(
                     text: '.',
-                    style: AppTheme.display.copyWith(fontSize: 18, color: AppColors.accent),
+                    style: AppTheme.display.copyWith(fontSize: 18, color: AppColors.lime),
                   ),
                 ],
               ),
@@ -112,7 +112,8 @@ class _HomeButton extends StatelessWidget {
   }
 }
 
-/// Thin step dots, e.g. onboarding tour progress.
+/// Step progress bar ported from Figma's `.tour-progress`: a thin top-border
+/// track that fills left-to-right, with a "0X / TOTAL" mono counter.
 class TourProgress extends StatelessWidget {
   const TourProgress({super.key, required this.step, required this.total});
 
@@ -121,22 +122,27 @@ class TourProgress extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final fraction = total == 0 ? 0.0 : (step + 1) / total;
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 18),
-      child: Row(
-        children: List.generate(total, (i) {
-          return Expanded(
-            child: Container(
-              margin: const EdgeInsets.only(right: 4),
-              height: 4,
-              decoration: BoxDecoration(
-                gradient: i <= step ? AppColors.brandGradient : null,
-                color: i <= step ? null : AppColors.line,
-                borderRadius: BorderRadius.circular(2),
-              ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          ClipRRect(
+            borderRadius: BorderRadius.circular(2),
+            child: LinearProgressIndicator(
+              value: fraction,
+              minHeight: 3,
+              backgroundColor: AppColors.line,
+              valueColor: const AlwaysStoppedAnimation(AppColors.accent),
             ),
-          );
-        }),
+          ),
+          const SizedBox(height: 6),
+          Text(
+            '0${step + 1} / 0$total',
+            style: AppTheme.mono.copyWith(fontSize: 10, color: AppColors.muted),
+          ),
+        ],
       ),
     );
   }
@@ -185,15 +191,10 @@ class ChoicePill extends StatelessWidget {
         child: Container(
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(10),
-            border: Border(
-              top: BorderSide(color: selected ? AppColors.lavenderLine : AppColors.line),
-              right: BorderSide(color: selected ? AppColors.lavenderLine : AppColors.line),
-              bottom: BorderSide(color: selected ? AppColors.lavenderLine : AppColors.line),
-              left: BorderSide(color: selected ? AppColors.accent : AppColors.line, width: selected ? 3 : 1),
-            ),
+            borderRadius: BorderRadius.circular(7),
+            border: Border.all(color: selected ? AppColors.accent : AppColors.line, width: selected ? 1.5 : 1),
             boxShadow: selected
-                ? [BoxShadow(color: AppColors.accent.withValues(alpha: 0.12), blurRadius: 10, offset: const Offset(0, 3))]
+                ? [BoxShadow(color: AppColors.accent.withValues(alpha: 0.18), blurRadius: 0, spreadRadius: 1, offset: Offset.zero)]
                 : null,
           ),
           child: Row(
@@ -333,8 +334,9 @@ class CoverageCard extends StatelessWidget {
   }
 }
 
-/// Purple hero card for the "What Now" response plan screen, with a
-/// lightweight contour-line background.
+/// Flat accent hero card for the "What Now" response plan screen, styled on
+/// Figma's `.tour-art`: solid accent panel with a dotted texture and a fan
+/// mark, no gradient.
 class PlanHero extends StatelessWidget {
   const PlanHero({super.key, required this.kicker, required this.title, required this.subtitle});
 
@@ -348,10 +350,11 @@ class PlanHero extends StatelessWidget {
       borderRadius: BorderRadius.circular(8),
       child: Container(
         padding: const EdgeInsets.all(20),
-        decoration: const BoxDecoration(gradient: AppColors.brandGradient),
+        color: AppColors.accent,
         child: Stack(
           children: [
-            Positioned.fill(child: CustomPaint(painter: ContoursPainter())),
+            Positioned.fill(child: CustomPaint(painter: _DotsPainter())),
+            Positioned(top: 0, right: 0, child: FanMark(size: 34, color: AppColors.lime)),
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -375,27 +378,21 @@ class PlanHero extends StatelessWidget {
   }
 }
 
-/// Faint curved contour lines used behind [PlanHero] and the tour art.
-class ContoursPainter extends CustomPainter {
-  const ContoursPainter();
+/// Sparse dot texture used behind [PlanHero] and [TourArt].
+class _DotsPainter extends CustomPainter {
+  const _DotsPainter({this.color = Colors.white, this.opacity = 0.18});
+
+  final Color color;
+  final double opacity;
 
   @override
   void paint(Canvas canvas, Size size) {
-    final paint = Paint()
-      ..color = Colors.white.withValues(alpha: 0.08)
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 10;
-    for (var i = 0; i < 4; i++) {
-      final path = Path();
-      final yOffset = size.height * (0.2 + i * 0.22);
-      path.moveTo(-20, yOffset);
-      path.quadraticBezierTo(
-        size.width * 0.4,
-        yOffset - 30 - i * 6,
-        size.width + 20,
-        yOffset + 10,
-      );
-      canvas.drawPath(path, paint);
+    final paint = Paint()..color = color.withValues(alpha: opacity);
+    const spacing = 14.0;
+    for (double y = 6; y < size.height; y += spacing) {
+      for (double x = 6; x < size.width; x += spacing) {
+        canvas.drawCircle(Offset(x, y), 1.2, paint);
+      }
     }
   }
 
@@ -403,7 +400,8 @@ class ContoursPainter extends CustomPainter {
   bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }
 
-/// Simple illustrative banner for onboarding ("From what if to what now.").
+/// Illustrative banner for onboarding ("From what if to what now."), styled
+/// on Figma's `.tour-art`: flat lavender panel, dotted texture, fan mark.
 class TourArt extends StatelessWidget {
   const TourArt({super.key, required this.title});
 
@@ -420,10 +418,9 @@ class TourArt extends StatelessWidget {
         child: Stack(
           children: [
             Positioned.fill(
-              child: CustomPaint(
-                painter: _AccentContoursPainter(),
-              ),
+              child: CustomPaint(painter: _DotsPainter(color: AppColors.accent, opacity: 0.16)),
             ),
+            const Positioned(top: 0, right: 0, child: FanMark(size: 34, color: AppColors.accent)),
             Align(
               alignment: Alignment.bottomLeft,
               child: Text(
@@ -438,74 +435,62 @@ class TourArt extends StatelessWidget {
   }
 }
 
-class _AccentContoursPainter extends CustomPainter {
-  @override
-  void paint(Canvas canvas, Size size) {
-    final paint = Paint()
-      ..color = AppColors.lavenderLine
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 11;
-    for (var i = 0; i < 3; i++) {
-      final path = Path();
-      final yOffset = size.height * (0.1 + i * 0.3);
-      path.moveTo(-10, yOffset);
-      path.quadraticBezierTo(size.width * 0.5, yOffset - 24, size.width + 10, yOffset + 8);
-      canvas.drawPath(path, paint);
-    }
-    final dotPaint = Paint()..color = AppColors.accent;
-    canvas.drawCircle(Offset(size.width - 40, 36), 10, dotPaint);
-    canvas.drawCircle(Offset(size.width - 40, 36), 3, Paint()..color = Colors.white);
-  }
-
-  @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
-}
-
-/// Pulsing bell illustration for the demo alert screen.
+/// Alert illustration ported from Figma's incident banner: flat crisis-accent
+/// panel with a bell mark, no pulsing circle chrome.
 class AlertArt extends StatelessWidget {
   const AlertArt({super.key});
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: 120,
+      height: 100,
       decoration: BoxDecoration(
-        color: AppColors.alertWarm,
+        color: AppColors.crisisLavender,
         borderRadius: BorderRadius.circular(8),
+        border: Border.all(color: AppColors.crisisLine),
       ),
       alignment: Alignment.center,
-      child: Container(
-        width: 64,
-        height: 64,
-        decoration: const BoxDecoration(color: Colors.white, shape: BoxShape.circle),
-        child: Icon(Icons.notifications_active, color: AppColors.alertInk, size: 30),
-      ),
+      child: Icon(Icons.notifications_active, color: AppColors.crisisAccent, size: 32),
     );
   }
 }
 
-/// Label/value rows, e.g. area / time / source on the alert screen.
+/// Label/value rows with a leading icon, e.g. area / time / source on the
+/// alert screen (Figma's `.alert-details` grid).
 class DetailRows extends StatelessWidget {
-  const DetailRows({super.key, required this.rows});
+  const DetailRows({super.key, required this.rows, this.icons});
 
   final List<MapEntry<String, String>> rows;
+  final List<IconData>? icons;
+
+  static const _defaultIcons = [Icons.place_outlined, Icons.schedule_outlined, Icons.campaign_outlined];
 
   @override
   Widget build(BuildContext context) {
+    final icns = icons ?? _defaultIcons;
+    final textTheme = Theme.of(context).textTheme;
     return Column(
       children: rows
-          .map((e) => Padding(
+          .asMap()
+          .entries
+          .map((entry) => Padding(
                 padding: const EdgeInsets.symmetric(vertical: 8),
                 child: Row(
                   children: [
+                    Icon(
+                      entry.key < icns.length ? icns[entry.key] : Icons.info_outline,
+                      size: 16,
+                      color: Theme.of(context).colorScheme.primary,
+                    ),
+                    const SizedBox(width: 8),
                     Expanded(
-                      child: Text(e.key, style: AppTheme.body.copyWith(color: AppColors.muted)),
+                      child: Text(entry.value.key, style: textTheme.bodyMedium),
                     ),
                     Expanded(
                       child: Text(
-                        e.value,
+                        entry.value.value,
                         textAlign: TextAlign.right,
-                        style: AppTheme.body.copyWith(fontWeight: FontWeight.w600),
+                        style: textTheme.bodyLarge?.copyWith(fontWeight: FontWeight.w600),
                       ),
                     ),
                   ],
@@ -542,12 +527,13 @@ class _PackRowState extends State<PackRow> {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     return Container(
       margin: const EdgeInsets.only(bottom: 10),
       decoration: BoxDecoration(
-        color: AppColors.panel,
+        color: theme.cardTheme.color,
         borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: AppColors.line),
+        border: Border.all(color: theme.dividerTheme.color ?? AppColors.line),
       ),
       child: Column(
         children: [
@@ -557,20 +543,19 @@ class _PackRowState extends State<PackRow> {
               padding: const EdgeInsets.all(14),
               child: Row(
                 children: [
-                  Icon(widget.icon, color: AppColors.accent),
+                  Icon(widget.icon, color: theme.colorScheme.primary),
                   const SizedBox(width: 12),
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(widget.title, style: AppTheme.body.copyWith(fontWeight: FontWeight.w600)),
-                        Text(widget.detail,
-                            style: AppTheme.body.copyWith(fontSize: 12, color: AppColors.muted)),
+                        Text(widget.title, style: theme.textTheme.bodyLarge?.copyWith(fontWeight: FontWeight.w600)),
+                        Text(widget.detail, style: theme.textTheme.bodyMedium?.copyWith(fontSize: 12)),
                       ],
                     ),
                   ),
                   if (widget.trailing != null) widget.trailing!,
-                  Icon(_expanded ? Icons.expand_less : Icons.expand_more, color: AppColors.muted),
+                  Icon(_expanded ? Icons.expand_less : Icons.expand_more, color: theme.textTheme.bodyMedium?.color),
                 ],
               ),
             ),
@@ -595,11 +580,12 @@ class ScreenFooterAction extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     return Container(
       padding: const EdgeInsets.fromLTRB(18, 12, 18, 18),
-      decoration: const BoxDecoration(
-        color: AppColors.paper,
-        border: Border(top: BorderSide(color: AppColors.line)),
+      decoration: BoxDecoration(
+        color: theme.scaffoldBackgroundColor,
+        border: Border(top: BorderSide(color: theme.dividerTheme.color ?? AppColors.line)),
       ),
       child: SafeArea(
         top: false,
@@ -619,7 +605,7 @@ class DisclaimerText extends StatelessWidget {
   Widget build(BuildContext context) {
     return Text(
       text,
-      style: AppTheme.body.copyWith(fontSize: 11, color: AppColors.muted),
+      style: Theme.of(context).textTheme.bodyMedium?.copyWith(fontSize: 11),
     );
   }
 }

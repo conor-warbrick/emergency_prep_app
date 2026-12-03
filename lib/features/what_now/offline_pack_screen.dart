@@ -38,90 +38,97 @@ class _OfflinePackScreenState extends ConsumerState<OfflinePackScreen> {
         '"Could you help me contact the network operator?"';
     final planText = steps.map((s) => '${s.title}: ${s.detail}').join(' ');
 
-    return Scaffold(
-      appBar: PhoneHeader(onBack: () => Navigator.of(context).pop(), showHome: true),
-      body: SafeArea(
-        top: false,
-        child: ListView(
-          padding: const EdgeInsets.all(18),
-          children: [
-            const MonoLabel('Offline pack'),
-            const SizedBox(height: 4),
-            Text('Available without a connection', style: AppTheme.body.copyWith(fontSize: 13, color: AppColors.muted)),
-            const SizedBox(height: 16),
-            PackRow(
-              icon: Icons.menu_book_outlined,
-              title: 'Situation guide',
-              detail: 'What to do in a ${scenario.label.toLowerCase()}',
-              body: Text(guide, style: AppTheme.body),
-            ),
-            PackRow(
-              icon: Icons.map_outlined,
-              title: 'Offline area map',
-              detail: 'Sample map · not for navigation',
-              body: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  CustomPaint(size: const Size(double.infinity, 90), painter: _MapSketchPainter()),
-                  const SizedBox(height: 8),
-                  Text('This sketch shows where an offline map for $area would appear.',
-                      style: AppTheme.body),
-                ],
-              ),
-            ),
-            PackRow(
-              icon: Icons.translate_outlined,
-              title: 'Local phrases',
-              detail: 'English · United Kingdom',
-              body: Text(phrases, style: AppTheme.body),
-            ),
-            PackRow(
-              icon: Icons.list_alt_outlined,
-              title: 'Your action plan',
-              detail: '${steps.length} steps for your household',
-              body: Text(planText, style: AppTheme.body),
-            ),
-            PackRow(
-              icon: Icons.inventory_2_outlined,
-              title: 'Perishables',
-              detail: 'Track expiry dates for stored supplies',
-              body: const Text('Open the Perishables screen to set expiry dates and reminders.'),
-              trailing: TextButton(
-                onPressed: () => Navigator.of(context).push(
-                  MaterialPageRoute(builder: (_) => const PerishablesScreen()),
+    return Theme(
+      data: AppTheme.crisis,
+      child: Builder(builder: (context) {
+        final theme = Theme.of(context);
+        return Scaffold(
+          appBar: PhoneHeader(onBack: () => Navigator.of(context).pop(), showHome: true),
+          body: SafeArea(
+            top: false,
+            child: ListView(
+              padding: const EdgeInsets.all(18),
+              children: [
+                const MonoLabel('Offline pack', color: AppColors.crisisAccent),
+                const SizedBox(height: 4),
+                Text('Available without a connection', style: theme.textTheme.bodyMedium?.copyWith(fontSize: 13)),
+                const SizedBox(height: 16),
+                PackRow(
+                  icon: Icons.menu_book_outlined,
+                  title: 'Situation guide',
+                  detail: 'What to do in a ${scenario.label.toLowerCase()}',
+                  body: Text(guide, style: theme.textTheme.bodyLarge),
                 ),
-                child: const Text('Open'),
-              ),
-            ),
-            const SizedBox(height: 12),
-            if (_saved)
-              Container(
-                padding: const EdgeInsets.all(12),
-                decoration: BoxDecoration(
-                  color: AppColors.lavender,
-                  borderRadius: BorderRadius.circular(8),
+                PackRow(
+                  icon: Icons.map_outlined,
+                  title: 'Offline area map',
+                  detail: 'Sample map · not for navigation',
+                  body: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      CustomPaint(size: const Size(double.infinity, 90), painter: _MapSketchPainter()),
+                      const SizedBox(height: 8),
+                      Text('This sketch shows where an offline map for $area would appear.',
+                          style: theme.textTheme.bodyLarge),
+                    ],
+                  ),
                 ),
-                child: const Text('Saved for offline use'),
-              ),
-            const SizedBox(height: 12),
-            const DisclaimerText('Sample content only. Not for emergency use.'),
-          ],
-        ),
-      ),
-      bottomNavigationBar: ScreenFooterAction(
-        label: _saved ? 'Saved for offline use' : 'Save offline pack',
-        onPressed: () async {
-          await LocalStore.saveOfflinePackSnapshot({
-            'area': area,
-            'scenario': scenario.name,
-            'guide': guide,
-            'phrases': phrases,
-            'plan': planText,
-            'savedAt': DateTime.now().toIso8601String(),
-          });
-          setState(() => _saved = true);
-        },
-      ),
+                PackRow(
+                  icon: Icons.translate_outlined,
+                  title: 'Local phrases',
+                  detail: 'English · United Kingdom',
+                  body: Text(phrases, style: theme.textTheme.bodyLarge),
+                ),
+                PackRow(
+                  icon: Icons.list_alt_outlined,
+                  title: 'Your action plan',
+                  detail: '${steps.length} steps for your household',
+                  body: Text(planText, style: theme.textTheme.bodyLarge),
+                ),
+                PackRow(
+                  icon: Icons.inventory_2_outlined,
+                  title: 'Perishables',
+                  detail: 'Track expiry dates for stored supplies',
+                  body: Text('Open the Perishables screen to set expiry dates and reminders.',
+                      style: theme.textTheme.bodyLarge),
+                  trailing: TextButton(
+                    onPressed: () => Navigator.of(context).push(
+                      MaterialPageRoute(builder: (_) => const PerishablesScreen()),
+                    ),
+                    child: const Text('Open'),
+                  ),
+                ),
+                const SizedBox(height: 12),
+                if (_saved)
+                  Container(
+                    padding: const EdgeInsets.all(12),
+                    decoration: BoxDecoration(
+                      color: AppColors.crisisLavender,
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                    child: Text('Saved for offline use', style: theme.textTheme.bodyLarge),
+                  ),
+                const SizedBox(height: 12),
+                const DisclaimerText('Sample content only. Not for emergency use.'),
+              ],
+            ),
+          ),
+          bottomNavigationBar: ScreenFooterAction(
+            label: _saved ? 'Saved for offline use' : 'Save offline pack',
+            onPressed: () async {
+              await LocalStore.saveOfflinePackSnapshot({
+                'area': area,
+                'scenario': scenario.name,
+                'guide': guide,
+                'phrases': phrases,
+                'plan': planText,
+                'savedAt': DateTime.now().toIso8601String(),
+              });
+              setState(() => _saved = true);
+            },
+          ),
+        );
+      }),
     );
   }
 }

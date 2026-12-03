@@ -32,43 +32,45 @@ class _PlanScreenState extends ConsumerState<PlanScreen> {
     final steps = PlanBuilder.build(profile: profile, checklist: checklist, scenario: scenario);
     final area = profile.area.trim().isEmpty ? 'your area' : profile.area.trim();
 
-    return Scaffold(
-      appBar: PhoneHeader(onBack: () => Navigator.of(context).pop(), showHome: true),
-      body: SafeArea(
-        top: false,
-        child: ListView(
-          padding: const EdgeInsets.all(18),
-          children: [
-            PlanHero(
-              kicker: 'Your response plan',
-              title: 'What Now',
-              subtitle: '${scenario.label} · $area',
-            ),
-            const SizedBox(height: 20),
-            const MonoLabel('Do these first'),
-            const SizedBox(height: 4),
-            Text('Tailored to your household',
-                style: AppTheme.body.copyWith(color: AppColors.muted, fontSize: 13)),
-            const SizedBox(height: 12),
-            for (var i = 0; i < steps.length; i++) _PlanStepTile(
-              index: i + 1,
-              step: steps[i],
-              checked: _completed.contains(steps[i].id),
-              onToggle: () async {
-                final id = steps[i].id;
-                setState(() {
-                  _completed.contains(id) ? _completed.remove(id) : _completed.add(id);
-                });
-                await LocalStore.setPlanStepCompleted(id, _completed.contains(id));
-              },
-            ),
-          ],
+    return Theme(
+      data: AppTheme.crisis,
+      child: Scaffold(
+        appBar: PhoneHeader(onBack: () => Navigator.of(context).pop(), showHome: true),
+        body: SafeArea(
+          top: false,
+          child: ListView(
+            padding: const EdgeInsets.all(18),
+            children: [
+              PlanHero(
+                kicker: 'Your response plan',
+                title: 'What Now',
+                subtitle: '${scenario.label} · $area',
+              ),
+              const SizedBox(height: 20),
+              const MonoLabel('Do these first', color: AppColors.crisisAccent),
+              const SizedBox(height: 4),
+              Text('Tailored to your household', style: Theme.of(context).textTheme.bodyMedium),
+              const SizedBox(height: 12),
+              for (var i = 0; i < steps.length; i++) _PlanStepTile(
+                index: i + 1,
+                step: steps[i],
+                checked: _completed.contains(steps[i].id),
+                onToggle: () async {
+                  final id = steps[i].id;
+                  setState(() {
+                    _completed.contains(id) ? _completed.remove(id) : _completed.add(id);
+                  });
+                  await LocalStore.setPlanStepCompleted(id, _completed.contains(id));
+                },
+              ),
+            ],
+          ),
         ),
-      ),
-      bottomNavigationBar: ScreenFooterAction(
-        label: 'View offline pack',
-        onPressed: () => Navigator.of(context).push(
-          MaterialPageRoute(builder: (_) => const OfflinePackScreen()),
+        bottomNavigationBar: ScreenFooterAction(
+          label: 'View offline pack',
+          onPressed: () => Navigator.of(context).push(
+            MaterialPageRoute(builder: (_) => const OfflinePackScreen()),
+          ),
         ),
       ),
     );
@@ -90,29 +92,30 @@ class _PlanStepTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     return Container(
       margin: const EdgeInsets.only(bottom: 10),
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: AppColors.panel,
+        color: theme.cardTheme.color,
         borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: AppColors.line),
+        border: Border.all(color: theme.dividerTheme.color ?? AppColors.line),
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(index.toString().padLeft(2, '0'),
-              style: AppTheme.mono.copyWith(fontSize: 16, color: AppColors.accent)),
+              style: AppTheme.mono.copyWith(fontSize: 16, color: theme.colorScheme.primary)),
           const SizedBox(width: 12),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(step.title, style: AppTheme.body.copyWith(fontWeight: FontWeight.w600)),
+                Text(step.title, style: theme.textTheme.bodyLarge?.copyWith(fontWeight: FontWeight.w600)),
                 const SizedBox(height: 4),
-                Text(step.detail, style: AppTheme.body.copyWith(color: AppColors.muted, fontSize: 13)),
+                Text(step.detail, style: theme.textTheme.bodyMedium?.copyWith(fontSize: 13)),
                 const SizedBox(height: 6),
-                Text(step.reason, style: AppTheme.mono.copyWith(fontSize: 9)),
+                Text(step.reason, style: AppTheme.mono.copyWith(fontSize: 9, color: theme.colorScheme.primary)),
               ],
             ),
           ),

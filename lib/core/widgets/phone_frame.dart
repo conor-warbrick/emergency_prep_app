@@ -29,9 +29,9 @@ class PhoneFrame extends StatelessWidget {
       body: Stack(
         fit: StackFit.expand,
         children: [
-          const DecoratedBox(decoration: BoxDecoration(gradient: AppColors.brandGradient)),
+          const DecoratedBox(decoration: BoxDecoration(color: AppColors.paper)),
           Positioned(top: -120, left: -80, child: _glow(AppColors.lime, 320)),
-          Positioned(bottom: -140, right: -100, child: _glow(Colors.white, 360)),
+          Positioned(bottom: -140, right: -100, child: _glow(AppColors.accent, 360)),
           Center(
             child: Row(
               mainAxisAlignment: MainAxisAlignment.center,
@@ -77,16 +77,12 @@ class _Brand extends StatelessWidget {
             TextSpan(
               children: [
                 TextSpan(
-                  text: 'Ready',
-                  style: AppTheme.display.copyWith(fontSize: 36, color: Colors.white),
-                ),
-                TextSpan(
-                  text: 'Together',
-                  style: AppTheme.display.copyWith(fontSize: 36, color: AppColors.lime),
+                  text: 'What Now',
+                  style: AppTheme.display.copyWith(fontSize: 36, color: AppColors.ink),
                 ),
                 TextSpan(
                   text: '.',
-                  style: AppTheme.display.copyWith(fontSize: 36, color: Colors.white),
+                  style: AppTheme.display.copyWith(fontSize: 36, color: AppColors.accent),
                 ),
               ],
             ),
@@ -94,7 +90,7 @@ class _Brand extends StatelessWidget {
           const SizedBox(height: 14),
           Text(
             'From what if to what now — a calm plan for every household, built in minutes.',
-            style: AppTheme.body.copyWith(color: Colors.white70, fontSize: 15, height: 1.4),
+            style: AppTheme.body.copyWith(color: AppColors.muted, fontSize: 15, height: 1.4),
           ),
           const SizedBox(height: 32),
           const _QrCard(),
@@ -117,21 +113,22 @@ class _QrCard extends StatelessWidget {
         Container(
           padding: const EdgeInsets.all(10),
           decoration: BoxDecoration(
-            color: Colors.white,
+            color: AppColors.panel,
             borderRadius: BorderRadius.circular(10),
+            border: Border.all(color: AppColors.line),
           ),
           child: QrImageView(
             data: _kAppUrl,
             size: 96,
-            backgroundColor: Colors.white,
+            backgroundColor: AppColors.panel,
             gapless: false,
           ),
         ),
         const SizedBox(width: 16),
         Expanded(
           child: Text(
-            'Scan to open ReadyTogether on your phone.',
-            style: AppTheme.body.copyWith(color: Colors.white70, fontSize: 13, height: 1.4),
+            'Scan to open What Now. on your phone.',
+            style: AppTheme.body.copyWith(color: AppColors.muted, fontSize: 13, height: 1.4),
           ),
         ),
       ],

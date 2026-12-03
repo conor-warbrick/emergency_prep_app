@@ -1,4 +1,4 @@
-// Basic smoke test for the ReadyTogether app shell.
+// Basic smoke test for the What Now. app shell.
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
