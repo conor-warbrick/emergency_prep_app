@@ -17,4 +17,15 @@ class AppColors {
   static const planHero = Color(0xFF4330BC);
   static const alertWarm = Color(0xFFFFF0DF);
   static const alertInk = Color(0xFF813D24);
+
+  static const coral = Color(0xFFFF6B5B);
+  static const teal = Color(0xFF14B8A6);
+  static const sunny = Color(0xFFFFC94D);
+  static const sky = Color(0xFFE6F4FF);
+
+  static const brandGradient = LinearGradient(
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+    colors: [accent, planHero],
+  );
 }

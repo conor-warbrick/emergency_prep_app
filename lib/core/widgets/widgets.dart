@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
+import 'app_logo.dart';
 
 /// Header bar ported from `.phone-header`: optional back button, brand mark
 /// + wordmark, and a mono badge (e.g. "SETUP 1/2", "DEMO").
@@ -27,15 +28,7 @@ class PhoneHeader extends StatelessWidget implements PreferredSizeWidget {
             else
               const SizedBox(width: 35),
             const SizedBox(width: 9),
-            Container(
-              width: 34,
-              height: 34,
-              decoration: BoxDecoration(
-                color: AppColors.accent,
-                borderRadius: BorderRadius.circular(9),
-              ),
-              child: const Icon(Icons.shield_outlined, color: Colors.white, size: 18),
-            ),
+            const AppLogo(size: 34, radius: 9),
             const SizedBox(width: 9),
             Text.rich(
               TextSpan(
@@ -108,7 +101,8 @@ class TourProgress extends StatelessWidget {
               margin: const EdgeInsets.only(right: 4),
               height: 4,
               decoration: BoxDecoration(
-                color: i <= step ? AppColors.accent : AppColors.line,
+                gradient: i <= step ? AppColors.brandGradient : null,
+                color: i <= step ? null : AppColors.line,
                 borderRadius: BorderRadius.circular(2),
               ),
             ),
@@ -154,15 +148,24 @@ class ChoicePill extends StatelessWidget {
   Widget build(BuildContext context) {
     return Material(
       color: selected ? AppColors.lavender : AppColors.panel,
-      borderRadius: BorderRadius.circular(8),
+      borderRadius: BorderRadius.circular(10),
+      elevation: 0,
       child: InkWell(
-        borderRadius: BorderRadius.circular(8),
+        borderRadius: BorderRadius.circular(10),
         onTap: onTap,
         child: Container(
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(8),
-            border: Border.all(color: selected ? AppColors.lavenderLine : AppColors.line),
+            borderRadius: BorderRadius.circular(10),
+            border: Border(
+              top: BorderSide(color: selected ? AppColors.lavenderLine : AppColors.line),
+              right: BorderSide(color: selected ? AppColors.lavenderLine : AppColors.line),
+              bottom: BorderSide(color: selected ? AppColors.lavenderLine : AppColors.line),
+              left: BorderSide(color: selected ? AppColors.accent : AppColors.line, width: selected ? 3 : 1),
+            ),
+            boxShadow: selected
+                ? [BoxShadow(color: AppColors.accent.withValues(alpha: 0.12), blurRadius: 10, offset: const Offset(0, 3))]
+                : null,
           ),
           child: Row(
             children: [
@@ -316,7 +319,7 @@ class PlanHero extends StatelessWidget {
       borderRadius: BorderRadius.circular(8),
       child: Container(
         padding: const EdgeInsets.all(20),
-        decoration: const BoxDecoration(color: AppColors.planHero),
+        decoration: const BoxDecoration(gradient: AppColors.brandGradient),
         child: Stack(
           children: [
             Positioned.fill(child: CustomPaint(painter: ContoursPainter())),

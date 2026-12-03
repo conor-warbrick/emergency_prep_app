@@ -169,14 +169,7 @@ class OnboardingScreen extends ConsumerWidget {
           sectionIcon: Icons.location_on_outlined,
           child: Padding(
             padding: const EdgeInsets.symmetric(vertical: 8),
-            child: TextField(
-              decoration: const InputDecoration(
-                hintText: 'e.g. Bristol, BS1',
-                border: OutlineInputBorder(),
-              ),
-              controller: TextEditingController(text: profile.area),
-              onChanged: controller.setArea,
-            ),
+            child: _AreaField(initialValue: profile.area, onChanged: controller.setArea),
           ),
           footer: 'Next',
           onNext: controller.next,
@@ -234,6 +227,36 @@ class OnboardingScreen extends ConsumerWidget {
   }
 }
 
+class _AreaField extends StatefulWidget {
+  const _AreaField({required this.initialValue, required this.onChanged});
+
+  final String initialValue;
+  final ValueChanged<String> onChanged;
+
+  @override
+  State<_AreaField> createState() => _AreaFieldState();
+}
+
+class _AreaFieldState extends State<_AreaField> {
+  late final TextEditingController _controller =
+      TextEditingController(text: widget.initialValue);
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return TextField(
+      controller: _controller,
+      decoration: const InputDecoration(hintText: 'e.g. Bristol, BS1'),
+      onChanged: widget.onChanged,
+    );
+  }
+}
+
 class _Step extends StatelessWidget {
   const _Step({
     required this.kicker,
@@ -268,8 +291,16 @@ class _Step extends StatelessWidget {
         const SizedBox(height: 10),
         Row(
           children: [
-            Icon(sectionIcon, color: AppColors.accent, size: 20),
-            const SizedBox(width: 8),
+            Container(
+              width: 34,
+              height: 34,
+              decoration: BoxDecoration(
+                color: AppColors.lavender,
+                borderRadius: BorderRadius.circular(10),
+              ),
+              child: Icon(sectionIcon, color: AppColors.accent, size: 18),
+            ),
+            const SizedBox(width: 10),
             Expanded(
               child: Text(sectionTitle, style: AppTheme.display.copyWith(fontSize: 19)),
             ),
