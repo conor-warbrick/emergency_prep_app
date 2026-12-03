@@ -19,7 +19,10 @@ class OnboardingState {
 }
 
 class OnboardingController extends Notifier<OnboardingState> {
-  static const totalSteps = 9;
+  /// 0 household size, 1 children, 2 infants, 3 elderly, 4 medical needs,
+  /// 5 pets, 6 property type, 7 vehicle, 8 area, 9 job, 10 transport,
+  /// 11 disaster concerns (final, triggers completion).
+  static const totalSteps = 12;
 
   @override
   OnboardingState build() => const OnboardingState();
@@ -75,6 +78,18 @@ class OnboardingController extends Notifier<OnboardingState> {
 
   void setHasVehicle(bool value) {
     state = state.copyWith(profile: state.profile.copyWith(hasVehicle: value));
+  }
+
+  void setArea(String area) {
+    state = state.copyWith(profile: state.profile.copyWith(area: area));
+  }
+
+  void setJob(Job job) {
+    state = state.copyWith(profile: state.profile.copyWith(job: job));
+  }
+
+  void setTransport(Transport transport) {
+    state = state.copyWith(profile: state.profile.copyWith(transport: transport));
   }
 
   void toggleDisasterConcern(DisasterConcern concern) {

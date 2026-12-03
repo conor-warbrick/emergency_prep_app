@@ -7,7 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'core/notifications/notification_service.dart';
 import 'core/storage/local_store.dart';
 import 'core/theme/app_theme.dart';
-import 'features/checklist/checklist_screen.dart';
+import 'features/home/home_screen.dart';
 import 'features/onboarding/onboarding_screen.dart';
 
 Future<void> main() async {
@@ -37,7 +37,7 @@ class EmergencyPrepApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Emergency Prep',
+      title: 'ReadyTogether',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light,
       initialRoute: '/',
@@ -60,11 +60,11 @@ class _AppRoot extends StatelessWidget {
       return OnboardingScreen(
         onComplete: () {
           Navigator.of(context).pushReplacement(
-            MaterialPageRoute(builder: (_) => const ChecklistScreen()),
+            MaterialPageRoute(builder: (_) => const HomeScreen()),
           );
         },
       );
     }
-    return const ChecklistScreen();
+    return const HomeScreen();
   }
 }

@@ -18,6 +18,8 @@ class RulesEngine {
         description: _renderTemplate(rule.descriptionTemplate, profile),
         category: ChecklistCategory.values.byName(rule.category),
         source: rule.source,
+        perishable: rule.perishable,
+        scenarios: rule.scenarios.map((s) => Scenario.values.byName(s)).toList(),
       ));
     }
     return items;

@@ -1,0 +1,29 @@
+{
+  "source": "gov.uk - Prepare for Emergencies, Ready.gov",
+  "articles": [
+    {
+      "id": "power_cut",
+      "title": "What is a power cut?",
+      "summary": "Why power cuts happen and how to stay safe without mains electricity.",
+      "body": "A power cut is an unplanned loss of mains electricity, caused by storms, equipment faults or high demand. During a power cut: use a torch rather than candles to avoid a fire risk; keep fridge and freezer doors closed to keep food cold for longer; keep a corded landline phone or charged mobile for emergencies; and check your network operator's website or social media for updates once power is restored, food in the fridge/freezer is usually safe for a few hours."
+    },
+    {
+      "id": "flooding",
+      "title": "What is flooding?",
+      "summary": "How flood risk builds and what to do before, during and after a flood.",
+      "body": "Flooding happens when water rises faster than it can drain away, often from heavy rain, rivers bursting their banks, or coastal surges. Sign up for flood warnings from the Environment Agency, move valuables and electrics above likely flood level, turn off gas/electricity/water if told to, and avoid walking or driving through flood water - just 30cm of moving water can move a car."
+    },
+    {
+      "id": "grab_bag",
+      "title": "What is a grab bag?",
+      "summary": "The essentials to keep ready by the door in case you need to leave quickly.",
+      "body": "A grab bag is a ready-packed bag with the essentials you'd need if you had to leave home at short notice: copies of ID and insurance documents, medication, a torch, a phone charger, cash, water, snacks and a change of clothes. Keep it somewhere easy to grab, and check the contents every six months."
+    },
+    {
+      "id": "priority_services",
+      "title": "What is the Priority Services Register?",
+      "summary": "Free extra support from your energy and water network if you're vulnerable in an emergency.",
+      "body": "The Priority Services Register is a free service that UK energy and water networks use to give extra support to people who are older, disabled, chronically ill, or otherwise vulnerable during a power cut or water supply issue. Being on the register can mean advance warning of planned works, priority reconnection, and regular welfare calls during a prolonged outage. Sign up directly with your network operator."
+    }
+  ]
+}

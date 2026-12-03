@@ -84,6 +84,53 @@ extension MedicalNeedLabel on MedicalNeed {
   }
 }
 
+enum Job { office, shiftWork, keyWorker, outdoorTravel }
+
+extension JobLabel on Job {
+  String get label {
+    switch (this) {
+      case Job.office:
+        return 'Office / remote worker';
+      case Job.shiftWork:
+        return 'Shift work';
+      case Job.keyWorker:
+        return 'Key worker';
+      case Job.outdoorTravel:
+        return 'Outdoor or travel-heavy job';
+    }
+  }
+}
+
+enum Transport { car, publicTransport, bikeOrWalk }
+
+extension TransportLabel on Transport {
+  String get label {
+    switch (this) {
+      case Transport.car:
+        return 'Car';
+      case Transport.publicTransport:
+        return 'Public transport';
+      case Transport.bikeOrWalk:
+        return 'Bike or walking';
+    }
+  }
+}
+
+/// Scenario that a checklist item or plan step applies to (matches
+/// `assets/rules/*.json` `scenarios` and the "What if" switcher).
+enum Scenario { powerCut, flooding }
+
+extension ScenarioLabel on Scenario {
+  String get label {
+    switch (this) {
+      case Scenario.powerCut:
+        return 'Power cut';
+      case Scenario.flooding:
+        return 'Flooding';
+    }
+  }
+}
+
 enum DisasterConcern { flood, storm, wildfire, powerOutage, extremeHeat, extremeCold, earthquake }
 
 extension DisasterConcernLabel on DisasterConcern {

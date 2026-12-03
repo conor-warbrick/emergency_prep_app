@@ -1,0 +1,54 @@
+{
+  "quizzes": [
+    {
+      "id": "power_cut_quiz",
+      "title": "Power cut drill",
+      "scenario": "powerCut",
+      "questions": [
+        {
+          "id": "q1",
+          "prompt": "During a power cut, what should you use for light instead of candles?",
+          "options": ["A torch", "Matches", "A gas lamp indoors", "Your phone's camera flash left on"],
+          "correctIndex": 0
+        },
+        {
+          "id": "q2",
+          "prompt": "What should you do with the fridge and freezer doors during a power cut?",
+          "options": ["Open them to check the food", "Keep them closed", "Empty them immediately", "Leave them ajar"],
+          "correctIndex": 1
+        },
+        {
+          "id": "q3",
+          "prompt": "Where can you check for updates on a power cut in your area?",
+          "options": ["Your network operator's website", "A random forum", "Nowhere, just wait", "A neighbour's guess"],
+          "correctIndex": 0
+        }
+      ]
+    },
+    {
+      "id": "flooding_quiz",
+      "title": "Flooding drill",
+      "scenario": "flooding",
+      "questions": [
+        {
+          "id": "q1",
+          "prompt": "How much moving flood water can move a car?",
+          "options": ["30cm", "2 metres", "It can't", "Only if it's freezing"],
+          "correctIndex": 0
+        },
+        {
+          "id": "q2",
+          "prompt": "Where should you move valuables and electrics before a flood?",
+          "options": ["Outside", "Above likely flood level", "Into the garage", "Doesn't matter"],
+          "correctIndex": 1
+        },
+        {
+          "id": "q3",
+          "prompt": "Who issues flood warnings in the UK?",
+          "options": ["The Environment Agency", "Your energy supplier", "The postal service", "No one"],
+          "correctIndex": 0
+        }
+      ]
+    }
+  ]
+}

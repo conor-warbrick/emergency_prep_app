@@ -10,8 +10,38 @@ class ChecklistController extends AsyncNotifier<List<ChecklistItem>> {
   @override
   Future<List<ChecklistItem>> build() async {
     final cached = LocalStore.loadChecklist();
-    if (cached.isNotEmpty) return cached;
+    if (cached.isNotEmpty) return _applyExpiry(cached);
     return _generate();
+  }
+
+  /// Expired perishable items become unconfirmed again, per the perishable
+  /// tracking feature.
+  List<ChecklistItem> _applyExpiry(List<ChecklistItem> items) {
+    var changed = false;
+    final result = items.map((i) {
+      if (i.isExpired && i.completed) {
+        changed = true;
+        return i.copyWith(completed: false);
+      }
+      return i;
+    }).toList();
+    if (changed) {
+      LocalStore.saveChecklist(result);
+    }
+    return result;
+  }
+
+  /// Sets or clears the expiry date of a perishable item.
+  Future<void> setExpiryDate(String id, DateTime? date) async {
+    final current = state.valueOrNull;
+    if (current == null) return;
+    final updated = current
+        .map((i) => i.id == id
+            ? i.copyWith(expiryDate: date, clearExpiryDate: date == null)
+            : i)
+        .toList();
+    state = AsyncData(updated);
+    await LocalStore.saveChecklist(updated);
   }
 
   Future<List<ChecklistItem>> _generate() async {

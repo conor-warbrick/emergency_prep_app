@@ -73,6 +73,14 @@ class ChecklistRule {
   final String source;
   final RuleWhen? when;
 
+  /// Whether this rule produces a perishable item that should be tracked
+  /// for expiry on the Perishables screen.
+  final bool perishable;
+
+  /// Scenario tags ("powerCut", "flooding") this item applies to. Empty
+  /// means it applies to every scenario.
+  final List<String> scenarios;
+
   const ChecklistRule({
     required this.id,
     required this.title,
@@ -80,6 +88,8 @@ class ChecklistRule {
     required this.category,
     required this.source,
     this.when,
+    this.perishable = false,
+    this.scenarios = const [],
   });
 
   factory ChecklistRule.fromJson(Map<String, dynamic> json) => ChecklistRule(
@@ -91,5 +101,7 @@ class ChecklistRule {
         when: json['when'] == null
             ? null
             : RuleWhen.fromJson(json['when'] as Map<String, dynamic>),
+        perishable: json['perishable'] as bool? ?? false,
+        scenarios: ((json['scenarios'] as List?) ?? []).map((e) => e as String).toList(),
       );
 }

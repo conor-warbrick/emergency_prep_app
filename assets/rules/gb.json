@@ -4,10 +4,12 @@
   "rules": [
     { "id": "ess_water", "category": "essentials", "title": "Drinking water",
       "description": "Store at least {{waterLitres}} litres of water (3L per person per day for 3 days).",
-      "source": "UK Gov - Prepare for Emergencies" },
+      "source": "UK Gov - Prepare for Emergencies",
+      "perishable": true, "scenarios": ["powerCut", "flooding"] },
     { "id": "ess_food", "category": "essentials", "title": "Non-perishable food",
       "description": "3 days of non-perishable food for {{householdSize}} people, plus a manual tin opener.",
-      "source": "UK Gov - Prepare for Emergencies" },
+      "source": "UK Gov - Prepare for Emergencies",
+      "perishable": true, "scenarios": ["powerCut", "flooding"] },
     { "id": "ess_torch", "category": "essentials", "title": "Torch and spare batteries",
       "description": "A battery or wind-up torch for each household member.",
       "source": "UK Gov - Prepare for Emergencies" },
@@ -47,6 +49,7 @@
     { "id": "med_prescriptions", "category": "medical", "title": "Spare prescription medication",
       "description": "At least a week's supply, rotated so it doesn't expire.",
       "source": "Ready.gov",
+      "perishable": true, "scenarios": ["powerCut", "flooding"],
       "when": { "all": [
         { "field": "medicalNeeds", "op": "contains", "value": "prescriptionMeds" }
       ] } },
@@ -142,6 +145,7 @@
     { "id": "dis_flood_bags", "category": "disasterSpecific", "title": "Flood sandbags / door barriers",
       "description": "Sandbags or flood barriers ready to deploy, and know your local flood warnings.",
       "source": "UK Gov - Prepare for Emergencies",
+      "scenarios": ["flooding"],
       "when": { "any": [
         { "field": "disasterConcerns", "op": "contains", "value": "flood" },
         { "field": "propertyType", "op": "equals", "value": "rural" }
@@ -149,6 +153,7 @@
     { "id": "dis_flood_valuables", "category": "disasterSpecific", "title": "Move valuables and electrics upstairs",
       "description": "Plan to move valuables, electrics and important documents above likely flood level.",
       "source": "UK Gov - Prepare for Emergencies",
+      "scenarios": ["flooding"],
       "when": { "all": [
         { "field": "disasterConcerns", "op": "contains", "value": "flood" }
       ] } },
@@ -167,6 +172,7 @@
     { "id": "dis_power_outage", "category": "disasterSpecific", "title": "Power outage essentials",
       "description": "Battery lanterns, a corded (non-cordless) landline phone, and a plan for refrigerated medication.",
       "source": "UK Gov - Prepare for Emergencies",
+      "scenarios": ["powerCut"],
       "when": { "all": [
         { "field": "disasterConcerns", "op": "contains", "value": "powerOutage" }
       ] } },

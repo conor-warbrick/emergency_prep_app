@@ -59,6 +59,36 @@ class NotificationService {
     await _local.cancel(_weeklyReminderId);
   }
 
+  /// Schedules a one-off local reminder, used alongside the calendar
+  /// integration for perishable expiry dates and kit checks.
+  static Future<void> scheduleOneOff({
+    required int id,
+    required String title,
+    required String body,
+    required DateTime date,
+  }) async {
+    final scheduled = tz.TZDateTime.from(date, tz.local);
+    if (scheduled.isBefore(tz.TZDateTime.now(tz.local))) return;
+    await _local.zonedSchedule(
+      id,
+      title,
+      body,
+      scheduled,
+      const NotificationDetails(
+        android: AndroidNotificationDetails(
+          'one_off_reminder',
+          'Reminders',
+          channelDescription: 'Expiry and kit-check reminders',
+          importance: Importance.defaultImportance,
+        ),
+        iOS: DarwinNotificationDetails(),
+      ),
+      androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
+      uiLocalNotificationDateInterpretation:
+          UILocalNotificationDateInterpretation.absoluteTime,
+    );
+  }
+
   static tz.TZDateTime _nextSundayNineAm() {
     final now = tz.TZDateTime.now(tz.local);
     var scheduled = tz.TZDateTime(tz.local, now.year, now.month, now.day, 9);

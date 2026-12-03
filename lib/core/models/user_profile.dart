@@ -13,6 +13,16 @@ class UserProfile {
   final List<DisasterConcern> disasterConcerns;
   final String countryCode;
 
+  /// Free-text town / postcode area, shown back to the user throughout the
+  /// "What Now" flow (e.g. "Power cut · {area}").
+  final String area;
+
+  /// MVP job/lifestyle question, used to tailor the response plan.
+  final Job? job;
+
+  /// MVP "how do you get around" question, used to tailor the response plan.
+  final Transport? transport;
+
   const UserProfile({
     this.householdSize = 1,
     this.hasChildren = false,
@@ -24,6 +34,9 @@ class UserProfile {
     this.hasVehicle = true,
     this.disasterConcerns = const [],
     this.countryCode = 'gb',
+    this.area = '',
+    this.job,
+    this.transport,
   });
 
   UserProfile copyWith({
@@ -37,6 +50,9 @@ class UserProfile {
     bool? hasVehicle,
     List<DisasterConcern>? disasterConcerns,
     String? countryCode,
+    String? area,
+    Job? job,
+    Transport? transport,
   }) {
     return UserProfile(
       householdSize: householdSize ?? this.householdSize,
@@ -49,6 +65,9 @@ class UserProfile {
       hasVehicle: hasVehicle ?? this.hasVehicle,
       disasterConcerns: disasterConcerns ?? this.disasterConcerns,
       countryCode: countryCode ?? this.countryCode,
+      area: area ?? this.area,
+      job: job ?? this.job,
+      transport: transport ?? this.transport,
     );
   }
 
@@ -63,6 +82,9 @@ class UserProfile {
         'hasVehicle': hasVehicle,
         'disasterConcerns': disasterConcerns.map((e) => e.name).toList(),
         'countryCode': countryCode,
+        'area': area,
+        'job': job?.name,
+        'transport': transport?.name,
       };
 
   factory UserProfile.fromJson(Map<dynamic, dynamic> json) {
@@ -84,6 +106,11 @@ class UserProfile {
           .map((e) => DisasterConcern.values.byName(e as String))
           .toList(),
       countryCode: json['countryCode'] as String? ?? 'gb',
+      area: json['area'] as String? ?? '',
+      job: json['job'] == null ? null : Job.values.byName(json['job'] as String),
+      transport: json['transport'] == null
+          ? null
+          : Transport.values.byName(json['transport'] as String),
     );
   }
 
@@ -109,6 +136,10 @@ class UserProfile {
         return hasVehicle;
       case 'disasterConcerns':
         return disasterConcerns.map((e) => e.name).toList();
+      case 'job':
+        return job?.name;
+      case 'transport':
+        return transport?.name;
       default:
         return null;
     }
