@@ -5,91 +5,184 @@
       "id": "power_cut",
       "title": "What is a power cut?",
       "summary": "Why power cuts happen and how to stay safe without mains electricity.",
-      "body": "A power cut is an unplanned loss of mains electricity, caused by storms, equipment faults or high demand. During a power cut: use a torch rather than candles to avoid a fire risk; keep fridge and freezer doors closed to keep food cold for longer; keep a corded landline phone or charged mobile for emergencies; and check your network operator's website or social media for updates once power is restored, food in the fridge/freezer is usually safe for a few hours."
+      "points": [
+        "Caused by storms, equipment faults or high demand.",
+        "Use a torch, not candles - fire risk.",
+        "Keep fridge/freezer doors closed to keep food cold.",
+        "Keep a charged phone or corded landline for emergencies.",
+        "Check your network operator for restoration updates."
+      ]
     },
     {
       "id": "flooding",
       "title": "What is flooding?",
       "summary": "How flood risk builds and what to do before, during and after a flood.",
-      "body": "Flooding happens when water rises faster than it can drain away, often from heavy rain, rivers bursting their banks, or coastal surges. Sign up for flood warnings from the Environment Agency, move valuables and electrics above likely flood level, turn off gas/electricity/water if told to, and avoid walking or driving through flood water - just 30cm of moving water can move a car."
+      "points": [
+        "Happens when water rises faster than it can drain.",
+        "Sign up for Environment Agency flood warnings.",
+        "Move valuables and electrics above likely flood level.",
+        "Turn off gas, electricity and water if told to.",
+        "Never walk or drive through flood water."
+      ]
     },
     {
       "id": "grab_bag",
       "title": "What is a grab bag?",
       "summary": "The essentials to keep ready by the door in case you need to leave quickly.",
-      "body": "A grab bag is a ready-packed bag with the essentials you'd need if you had to leave home at short notice: copies of ID and insurance documents, medication, a torch, a phone charger, cash, water, snacks and a change of clothes. Keep it somewhere easy to grab, and check the contents every six months."
+      "points": [
+        "A ready-packed bag for leaving home at short notice.",
+        "Pack ID copies, insurance docs, meds, torch, charger.",
+        "Add cash, water, snacks and a change of clothes.",
+        "Keep it somewhere easy to grab.",
+        "Check the contents every six months."
+      ]
     },
     {
       "id": "priority_services",
       "title": "What is the Priority Services Register?",
       "summary": "Free extra support from your energy and water network if you're vulnerable in an emergency.",
-      "body": "The Priority Services Register is a free service that UK energy and water networks use to give extra support to people who are older, disabled, chronically ill, or otherwise vulnerable during a power cut or water supply issue. Being on the register can mean advance warning of planned works, priority reconnection, and regular welfare calls during a prolonged outage. Sign up directly with your network operator."
+      "points": [
+        "Free extra support for vulnerable households.",
+        "For older, disabled or chronically ill people.",
+        "Can mean advance warning of planned works.",
+        "Priority reconnection and welfare calls during outages.",
+        "Sign up directly with your network operator."
+      ]
     },
     {
       "id": "nuclear_radiation",
       "title": "Nuclear incident, radioactive release or fallout",
       "summary": "GO IN, STAY IN, TUNE IN - what to do if a radiation emergency is nearby.",
-      "body": "If officials advise of a nearby radiation emergency: go inside a substantial building promptly, close doors and windows, and move away from external walls and windows. Turn off ventilation that draws in outside air if it's safe to do so, and stay inside until official instructions change. Listen to official local advice on sheltering, evacuation, food, water and decontamination. If you may have radioactive dust on you, follow official decontamination instructions and avoid spreading material indoors. Do not take potassium iodide / stable iodine tablets unless public-health authorities specifically tell you to - they only protect against radioactive iodine, not other radiation. Never self-evacuate through a potentially contaminated area against official instructions. Official guidance: gov.uk radiation emergencies information for the public."
+      "points": [
+        "Go inside a substantial building promptly.",
+        "Close doors and windows, move away from them.",
+        "Turn off outside-air ventilation if safe to do so.",
+        "Stay inside until official instructions change.",
+        "Only take iodine tablets if authorities specifically tell you to.",
+        "Never self-evacuate against official instructions."
+      ]
     },
     {
       "id": "chemical_release",
       "title": "Chemical release, toxic smoke or industrial incident",
       "summary": "Why sheltering indoors is usually the right first move, and when to evacuate instead.",
-      "body": "A chemical release, toxic smoke or industrial incident usually calls for GO IN, STAY IN, TUNE IN, but always follow local advice over general guidance. Move indoors if instructed, shut windows and doors, and switch off outside-air ventilation where safe. Avoid the release area, visible vapour and contaminated surfaces, and do not investigate the source yourself. If you're directly exposed, move away from the source without endangering yourself and follow emergency-service instructions about clothing and washing. Do not leave shelter or reopen ventilation until officials give the all-clear, and evacuate immediately if directed to."
+      "points": [
+        "GO IN, STAY IN, TUNE IN - but follow local advice first.",
+        "Shut windows and doors; switch off outside-air ventilation.",
+        "Avoid the release area, vapour and contaminated surfaces.",
+        "Don't investigate the source yourself.",
+        "Evacuate immediately if directed to."
+      ]
     },
     {
       "id": "fire_wildfire",
       "title": "Fire at home, wildfire and smoke",
       "summary": "Get out, stay out, call 999 - plus wildfire and smoke-specific advice.",
-      "body": "For a building fire, get out, stay out and call 999. Use a safe escape route, never re-enter a burning building, and alert others if it's safe to do so. Working smoke alarms and a household escape plan save lives; close doors behind you as you leave if you can. For wildfire or a fast-moving outdoor fire, follow evacuation instructions early and never try to drive through smoke or flames. If there's smoke or poor outdoor air quality, check local health and emergency advice, particularly if you or someone in your household has a respiratory condition."
+      "points": [
+        "Get out, stay out, call 999.",
+        "Never re-enter a burning building.",
+        "Keep smoke alarms working and plan an escape route.",
+        "For wildfire, follow evacuation instructions early.",
+        "Never drive through smoke or flames.",
+        "Check local air-quality advice if you have breathing problems."
+      ]
     },
     {
       "id": "storms_severe_weather",
       "title": "Storms, severe winds, snow and ice",
       "summary": "Staying safe around fallen power lines, dangerous structures and travel disruption.",
-      "body": "During storms and severe winds, stay away from dangerous structures, trees and fallen power lines - never touch or approach a downed power line. Check Met Office warnings and secure loose outdoor objects before a storm if it's safe to do so. Avoid unnecessary travel during severe weather warnings, keep warm, and check on vulnerable people. Report power outages through your network operator, or 105 in Great Britain. During snow or ice, prepare for transport disruption and possible interruptions to heating and supplies."
+      "points": [
+        "Stay away from fallen power lines - never touch one.",
+        "Check Met Office warnings before a storm.",
+        "Secure loose outdoor objects if it's safe to.",
+        "Avoid unnecessary travel in severe weather.",
+        "Report outages to your network operator or 105."
+      ]
     },
     {
       "id": "extreme_heat_cold",
       "title": "Extreme heat, cold and poor air quality",
       "summary": "Reducing exposure and spotting the warning signs of heatstroke and cold-related illness.",
-      "body": "In hot weather, drink plenty of fluids, seek shade, avoid strenuous activity during the hottest hours and cool rooms where possible. Call 999 for suspected heatstroke - signs include confusion, collapse or severe illness. In extreme cold, keep warm, avoid unsafe indoor heaters, and check on people at greater risk, such as older neighbours. Follow local air-quality advice and reduce outdoor exertion when pollution or smoke is high, especially if you have a respiratory condition."
+      "points": [
+        "Hot: drink fluids, seek shade, avoid strenuous activity.",
+        "Call 999 for suspected heatstroke - confusion or collapse.",
+        "Cold: keep warm, avoid unsafe indoor heaters.",
+        "Check on at-risk neighbours in extreme weather.",
+        "Reduce outdoor exertion when air quality is poor."
+      ]
     },
     {
       "id": "infectious_disease",
       "title": "Infectious disease outbreak",
       "summary": "Following official public-health advice during a disease outbreak.",
-      "body": "Follow current UKHSA/NHS public-health advice for the specific disease, including guidance on symptoms, staying at home, testing, vaccination and when to seek care. Maintain hand hygiene, ventilate rooms where appropriate, and keep supplies of essential medicines topped up. Seek urgent medical care for severe symptoms, and call 999 for a life-threatening illness."
+      "points": [
+        "Follow current UKHSA/NHS public-health advice.",
+        "Keep up hand hygiene and ventilate rooms.",
+        "Keep essential medicine supplies topped up.",
+        "Seek urgent care for severe symptoms.",
+        "Call 999 for a life-threatening illness."
+      ]
     },
     {
       "id": "terrorist_attack",
       "title": "Terrorist attack or weapons incident",
       "summary": "RUN, HIDE, TELL - the official response if you're caught up in an attack.",
-      "body": "If safe to do so, RUN - leave your belongings and move away from the attacker using a safe route. If you cannot run, HIDE - find cover, lock or barricade doors if possible, and silence your phone. When it's safe, TELL the police the location and what you know, and follow armed officers' instructions exactly. Never approach suspicious items or attempt to investigate them yourself."
+      "points": [
+        "RUN - leave belongings, move away using a safe route.",
+        "HIDE - find cover, lock doors, silence your phone.",
+        "TELL police your location and what you know.",
+        "Follow armed officers' instructions exactly.",
+        "Never approach suspicious items."
+      ]
     },
     {
       "id": "gas_carbon_monoxide",
       "title": "Gas leak and carbon monoxide",
       "summary": "Spotting a gas leak or CO poisoning, and what to do in the first minutes.",
-      "body": "If you smell gas, avoid flames and electrical switches, leave the danger area and call the national gas emergency service on 0800 111 999 from a safe place - do not smoke or operate switches, and ventilate if it's safe to do so. Carbon monoxide is odourless, so headache, dizziness, nausea or confusion can be the only warning signs. If you suspect carbon monoxide, stop using the suspected appliance if safe, go outside, and seek medical advice - call 999 for severe symptoms. Do not re-enter a potentially contaminated building until you're told it's safe."
+      "points": [
+        "Smell gas? Avoid flames/switches, leave, call 0800 111 999.",
+        "Don't smoke or operate switches near a leak.",
+        "CO is odourless - headache or dizziness may be the only sign.",
+        "Stop the suspected appliance if safe, go outside.",
+        "Call 999 for severe symptoms."
+      ]
     },
     {
       "id": "medical_emergencies",
       "title": "Medical emergencies and first aid",
       "summary": "When to call 999 versus NHS 111, and the basics of first aid.",
-      "body": "Call 999 for life-threatening symptoms such as a suspected stroke, heart attack, severe breathing difficulty or serious injury; use NHS 111 for urgent advice that isn't life-threatening. Give the dispatcher your location and follow their instructions, including CPR or defibrillator guidance if needed. For burns, cool the area under cool running water for 20 minutes and seek urgent help for major, chemical or electrical burns. Keep a first-aid kit at home and consider accredited first-aid training."
+      "points": [
+        "999 for stroke, heart attack, severe breathing trouble, serious injury.",
+        "NHS 111 for urgent, non-life-threatening advice.",
+        "Give your location and follow dispatcher instructions.",
+        "Cool burns under running water for 20 minutes.",
+        "Keep a first-aid kit at home."
+      ]
     },
     {
       "id": "shelter_or_evacuate",
       "title": "Shelter or evacuate? A decision guide",
       "summary": "How to decide quickly whether to stay put or leave in an emergency.",
-      "body": "Shelter indoors when officials instruct this for a radiation or chemical release, or when outside conditions are dangerous. Evacuate when your building is unsafe - for example, fire - or when authorities direct evacuation for flood, wildfire or other hazards. Don't assume 'stay inside' applies to every emergency: fire, structural collapse and some flood situations require immediate escape. If evacuation is ordered, take your grab bag if it's immediately available, use the advised routes, and tell someone you're safe."
+      "points": [
+        "Shelter indoors for radiation/chemical releases, if told to.",
+        "Evacuate if your building is unsafe, e.g. fire.",
+        "\"Stay inside\" doesn't apply to every emergency.",
+        "Take your grab bag if it's immediately available.",
+        "Tell someone you're safe."
+      ]
     },
     {
       "id": "emergency_contacts",
       "title": "At-a-glance emergency contacts",
       "summary": "The key UK numbers and services to know before you need them.",
-      "body": "Immediate danger (police, fire, ambulance, coastguard): 999 or 112. Urgent medical advice that isn't life-threatening: NHS 111 (pathways vary by nation). Power cut in Great Britain: 105. Gas leak or suspected gas emergency: 0800 111 999. Floodline (England): 0345 988 1188. Official mobile alerts: gov.uk/alerts. General preparedness advice: beready.campaign.gov.uk. When calling 999, give the exact location or postcode, what happened, how many people are affected, any immediate hazards, and a callback number."
+      "points": [
+        "999 or 112 - immediate danger.",
+        "NHS 111 - urgent, non-life-threatening advice.",
+        "105 - power cut in Great Britain.",
+        "0800 111 999 - gas emergency.",
+        "0345 988 1188 - Floodline (England).",
+        "gov.uk/alerts - official mobile alerts."
+      ]
     }
   ]
 }

@@ -42,10 +42,19 @@ class _PlanScreenState extends ConsumerState<PlanScreen> {
             padding: const EdgeInsets.all(18),
             children: [
               PlanHero(
-                kicker: 'Your response plan',
-                title: 'What Now',
+                kicker: 'Storm Shifan',
+                title: 'What to do now',
                 subtitle: '${scenario.label} · $area',
               ),
+              const SizedBox(height: 20),
+              const MonoLabel('What your AI agent has done', color: AppColors.crisisAccent),
+              const SizedBox(height: 10),
+              const _DoneRow(title: 'Close relatives contacted', detail: 'A check-in message was drafted for your contacts.'),
+              const _DoneRow(title: 'Offline map downloaded', detail: 'A sample map of your area was saved for offline use.'),
+              const _DoneRow(title: 'Storm incident pack downloaded', detail: 'Guides and phrases for this scenario were saved.'),
+              const SizedBox(height: 4),
+              Text('Simulated activity - no messages sent or files downloaded automatically.',
+                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(fontSize: 11)),
               const SizedBox(height: 20),
               const MonoLabel('Do these first', color: AppColors.crisisAccent),
               const SizedBox(height: 4),
@@ -66,12 +75,63 @@ class _PlanScreenState extends ConsumerState<PlanScreen> {
             ],
           ),
         ),
-        bottomNavigationBar: ScreenFooterAction(
-          label: 'View offline pack',
-          onPressed: () => Navigator.of(context).push(
-            MaterialPageRoute(builder: (_) => const OfflinePackScreen()),
-          ),
+        bottomNavigationBar: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Container(
+              width: double.infinity,
+              padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 8),
+              color: AppColors.crisisLavender,
+              child: const Text(
+                'Planning aid, not an emergency service. In immediate danger, call 999.',
+                style: TextStyle(fontSize: 11, color: AppColors.crisisMuted),
+              ),
+            ),
+            ScreenFooterAction(
+              label: 'View offline pack',
+              onPressed: () => Navigator.of(context).push(
+                MaterialPageRoute(builder: (_) => const OfflinePackScreen()),
+              ),
+            ),
+          ],
         ),
+      ),
+    );
+  }
+}
+
+class _DoneRow extends StatelessWidget {
+  const _DoneRow({required this.title, required this.detail});
+
+  final String title;
+  final String detail;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Container(
+      margin: const EdgeInsets.only(bottom: 8),
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        color: theme.cardTheme.color,
+        borderRadius: BorderRadius.circular(8),
+        border: Border.all(color: theme.dividerTheme.color ?? AppColors.crisisLine),
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Icon(Icons.check_circle_outline, size: 18, color: theme.textTheme.bodyMedium?.color),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(title, style: theme.textTheme.bodyLarge?.copyWith(fontWeight: FontWeight.w600, fontSize: 13)),
+                Text(detail, style: theme.textTheme.bodyMedium?.copyWith(fontSize: 11)),
+              ],
+            ),
+          ),
+        ],
       ),
     );
   }

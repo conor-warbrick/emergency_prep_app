@@ -18,11 +18,21 @@ class LearnDetailScreen extends StatelessWidget {
         child: ListView(
           padding: const EdgeInsets.all(18),
           children: [
-            const MonoLabel('What is'),
+            const MonoLabel('What If'),
             const SizedBox(height: 4),
             Text(article.title, style: AppTheme.display.copyWith(fontSize: 24)),
             const SizedBox(height: 16),
-            Text(article.body, style: AppTheme.body.copyWith(fontSize: 15, height: 1.5)),
+            for (final point in article.points)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 8),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text('-  ', style: AppTheme.body.copyWith(fontSize: 15)),
+                    Expanded(child: Text(point, style: AppTheme.body.copyWith(fontSize: 15, height: 1.4))),
+                  ],
+                ),
+              ),
             const SizedBox(height: 16),
             const DisclaimerText('Source: gov.uk - Prepare for Emergencies, Ready.gov'),
           ],

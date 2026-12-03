@@ -71,7 +71,7 @@ class _ScenarioQuizScreenState extends State<ScenarioQuizScreen> {
                 const SizedBox(height: 20),
                 FilledButton(
                   onPressed: () => Navigator.of(context).pop(),
-                  child: const Text('Back to learn'),
+                  child: const Text('Back to What If'),
                 ),
               ],
             ),

@@ -250,24 +250,24 @@ class CheckRow extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Container(
-              width: 22,
-              height: 22,
+              width: 20,
+              height: 20,
               margin: const EdgeInsets.only(top: 2),
               decoration: BoxDecoration(
                 color: checked ? AppColors.accent : Colors.transparent,
-                border: Border.all(color: checked ? AppColors.accent : AppColors.line, width: 1.5),
-                borderRadius: BorderRadius.circular(6),
+                border: Border.all(color: checked ? AppColors.accent : AppColors.lavenderLine, width: 1.5),
+                borderRadius: BorderRadius.circular(5),
               ),
-              child: checked ? const Icon(Icons.check, size: 16, color: Colors.white) : null,
+              child: checked ? const Icon(Icons.check, size: 14, color: Colors.white) : null,
             ),
             const SizedBox(width: 12),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(title, style: AppTheme.body.copyWith(fontWeight: FontWeight.w600)),
+                  Text(title, style: AppTheme.body.copyWith(fontWeight: FontWeight.w600, fontSize: 13)),
                   const SizedBox(height: 2),
-                  Text(subtitle, style: AppTheme.body.copyWith(fontSize: 13, color: AppColors.muted)),
+                  Text(subtitle, style: AppTheme.body.copyWith(fontSize: 11, color: AppColors.muted)),
                 ],
               ),
             ),
@@ -279,56 +279,184 @@ class CheckRow extends StatelessWidget {
   }
 }
 
-/// "X of N essentials covered" card with a segmented bar.
-class CoverageCard extends StatelessWidget {
-  const CoverageCard({super.key, required this.covered, required this.total, required this.label});
+/// Small status pill shown at the end of a [CheckRow]: Ready (lime, when
+/// confirmed), Priority (orange, for urgent items) or Confirm (lavender).
+class StatusPill extends StatelessWidget {
+  const StatusPill.ready({super.key})
+      : label = 'Ready',
+        background = AppColors.lime,
+        foreground = const Color(0xFF2B3B0F);
+  const StatusPill.priority({super.key})
+      : label = 'Priority',
+        background = const Color(0xFFFFE5CC),
+        foreground = const Color(0xFF874522);
+  const StatusPill.confirm({super.key})
+      : label = 'Confirm',
+        background = AppColors.lavender,
+        foreground = AppColors.accentDark;
 
-  final int covered;
-  final int total;
+  final String label;
+  final Color background;
+  final Color foreground;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+      decoration: BoxDecoration(color: background, borderRadius: BorderRadius.circular(20)),
+      child: Text(
+        label.toUpperCase(),
+        style: AppTheme.mono.copyWith(fontSize: 8, color: foreground, letterSpacing: 0.6),
+      ),
+    );
+  }
+}
+
+/// Uppercase mono "kicker" chip with a leading icon, e.g. the storm chip atop
+/// the Readiness checker. Ported from Figma's `.screen-kicker`.
+class KickerChip extends StatelessWidget {
+  const KickerChip({super.key, required this.icon, required this.label});
+
+  final IconData icon;
   final String label;
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.all(18),
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+      decoration: BoxDecoration(color: AppColors.lavender, borderRadius: BorderRadius.circular(20)),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(icon, size: 13, color: AppColors.accentDark),
+          const SizedBox(width: 6),
+          Text(label.toUpperCase(), style: AppTheme.mono.copyWith(fontSize: 9)),
+        ],
+      ),
+    );
+  }
+}
+
+/// "X of N essentials covered" card with a segmented bar, styled on Figma's
+/// lime `.coverage` card.
+class CoverageCard extends StatelessWidget {
+  const CoverageCard({
+    super.key,
+    required this.covered,
+    required this.total,
+    required this.label,
+    this.caption,
+  });
+
+  final int covered;
+  final int total;
+  final String label;
+  final String? caption;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: AppColors.panel,
-        borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: AppColors.line),
+        color: AppColors.lime,
+        borderRadius: BorderRadius.circular(10),
+        border: Border.all(color: const Color(0xFFCFEB83)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text.rich(
-            TextSpan(
-              children: [
-                TextSpan(text: '$covered', style: AppTheme.display.copyWith(fontSize: 34)),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.end,
+            children: [
+              Text.rich(
                 TextSpan(
-                  text: ' of $total',
-                  style: AppTheme.display.copyWith(fontSize: 20, color: AppColors.muted),
+                  children: [
+                    TextSpan(text: '$covered', style: AppTheme.display.copyWith(fontSize: 34, height: 1)),
+                    TextSpan(
+                      text: ' / $total',
+                      style: AppTheme.display.copyWith(fontSize: 20, color: const Color(0xFF4C5A2E)),
+                    ),
+                  ],
                 ),
-              ],
-            ),
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Padding(
+                  padding: const EdgeInsets.only(bottom: 4),
+                  child: Text(
+                    label,
+                    style: AppTheme.body.copyWith(fontWeight: FontWeight.w700, fontSize: 12, color: AppColors.ink),
+                  ),
+                ),
+              ),
+            ],
           ),
-          const SizedBox(height: 4),
-          Text(label, style: AppTheme.body.copyWith(color: AppColors.muted, fontSize: 13)),
-          const SizedBox(height: 12),
+          if (caption != null) ...[
+            const SizedBox(height: 2),
+            Text(caption!, style: AppTheme.body.copyWith(fontSize: 11, color: const Color(0xFF4C5A2E))),
+          ],
+          const SizedBox(height: 10),
           Row(
             children: List.generate(total == 0 ? 1 : total, (i) {
               final filled = total > 0 && i < covered;
               return Expanded(
                 child: Container(
-                  height: 8,
-                  margin: EdgeInsets.only(right: i == total - 1 ? 0 : 4),
+                  height: 5,
+                  margin: EdgeInsets.only(right: i == total - 1 ? 0 : 3),
                   decoration: BoxDecoration(
-                    color: filled ? AppColors.accent : AppColors.lavender,
-                    borderRadius: BorderRadius.circular(4),
+                    color: filled ? const Color(0xFF35204B) : const Color(0xFFBDCF7F),
+                    borderRadius: BorderRadius.circular(3),
                   ),
                 ),
               );
             }),
           ),
         ],
+      ),
+    );
+  }
+}
+
+/// Illustrated card used in the "What If" grid: a pastel icon badge over a
+/// short scenario title.
+class ScenarioCard extends StatelessWidget {
+  const ScenarioCard({super.key, required this.icon, required this.title, required this.onTap});
+
+  final IconData icon;
+  final String title;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      color: AppColors.panel,
+      borderRadius: BorderRadius.circular(10),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(10),
+        onTap: onTap,
+        child: Container(
+          padding: const EdgeInsets.all(14),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(10),
+            border: Border.all(color: AppColors.line),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Container(
+                width: 40,
+                height: 40,
+                decoration: const BoxDecoration(color: AppColors.lavender, shape: BoxShape.circle),
+                child: Icon(icon, size: 20, color: AppColors.accentDark),
+              ),
+              const SizedBox(height: 10),
+              Text(
+                title,
+                style: AppTheme.body.copyWith(fontWeight: FontWeight.w700, fontSize: 13),
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }

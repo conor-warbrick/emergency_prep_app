@@ -21,7 +21,7 @@ class AlertScreen extends ConsumerWidget {
       child: Scaffold(
         appBar: PhoneHeader(
           onBack: () => Navigator.of(context).pop(),
-          badge: 'DEMO ALERT · NOT LIVE',
+          badge: 'ILLUSTRATIVE ALERT',
           showHome: true,
         ),
         body: SafeArea(
@@ -31,30 +31,33 @@ class AlertScreen extends ConsumerWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                const MonoLabel('DEMO ALERT · NOT LIVE', color: AppColors.crisisAccent),
+                const MonoLabel('Illustrative local alert', color: AppColors.crisisAccent),
                 const SizedBox(height: 12),
                 const AlertArt(),
                 const SizedBox(height: 20),
-                Text('Local power cut', style: AppTheme.display.copyWith(fontSize: 24, color: AppColors.crisisInk)),
+                Text('Storm Shifan', style: AppTheme.display.copyWith(fontSize: 26, color: AppColors.crisisInk)),
+                const SizedBox(height: 4),
+                Text('Flooding and power outages',
+                    style: AppTheme.body.copyWith(color: AppColors.crisisInk, fontWeight: FontWeight.w600)),
                 const SizedBox(height: 8),
                 Text(
-                  'This is a sample alert so you can see how What Now. would guide you through a real power cut.',
+                  'A fictional storm exercise - see how What Now. would guide you through it.',
                   style: AppTheme.body.copyWith(color: AppColors.crisisMuted),
                 ),
                 const SizedBox(height: 20),
                 DetailRows(rows: [
                   MapEntry('Area', area),
-                  const MapEntry('Example time', 'Today, 6:42pm'),
-                  const MapEntry('Source', 'Network operator (demo)'),
+                  const MapEntry('Scenario time', 'Today, 6:42pm'),
+                  const MapEntry('Example source', 'Met Office (demo)'),
                 ]),
                 const Spacer(),
-                const DisclaimerText('Sample content only. Not for emergency use.'),
+                const DisclaimerText('Fictional storm exercise, not a live warning.'),
               ],
             ),
           ),
         ),
         bottomNavigationBar: ScreenFooterAction(
-          label: 'Open What Now',
+          label: 'See what to do now',
           onPressed: () => Navigator.of(context).push(
             MaterialPageRoute(builder: (_) => const PlanScreen()),
           ),

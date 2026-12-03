@@ -2,15 +2,15 @@ class LearnArticle {
   final String id;
   final String title;
   final String summary;
-  final String body;
+  final List<String> points;
 
-  const LearnArticle({required this.id, required this.title, required this.summary, required this.body});
+  const LearnArticle({required this.id, required this.title, required this.summary, required this.points});
 
   factory LearnArticle.fromJson(Map<String, dynamic> json) => LearnArticle(
         id: json['id'] as String,
         title: json['title'] as String,
         summary: json['summary'] as String,
-        body: json['body'] as String,
+        points: (json['points'] as List).map((e) => e as String).toList(),
       );
 }
 

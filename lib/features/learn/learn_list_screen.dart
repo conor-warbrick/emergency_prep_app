@@ -7,6 +7,7 @@ import '../../core/widgets/widgets.dart';
 import 'learn_detail_screen.dart';
 import 'learn_repository.dart';
 import 'scenario_quiz_screen.dart';
+import 'what_if_presentation.dart';
 
 class LearnListScreen extends ConsumerWidget {
   const LearnListScreen({super.key});
@@ -23,27 +24,33 @@ class LearnListScreen extends ConsumerWidget {
         child: ListView(
           padding: const EdgeInsets.all(18),
           children: [
-            const MonoLabel('Learn'),
+            const MonoLabel('What If'),
             const SizedBox(height: 4),
-            Text('What is...', style: AppTheme.display.copyWith(fontSize: 24)),
+            Text('What If', style: AppTheme.display.copyWith(fontSize: 24)),
             const SizedBox(height: 16),
             articlesAsync.when(
               loading: () => const CircularProgressIndicator(),
               error: (e, st) => Text('Could not load content: $e'),
-              data: (articles) => Column(
-                children: articles
-                    .map((a) => Card(
-                          margin: const EdgeInsets.only(bottom: 10),
-                          child: ListTile(
-                            title: Text(a.title, style: const TextStyle(fontWeight: FontWeight.w600)),
-                            subtitle: Text(a.summary, style: TextStyle(color: AppColors.muted)),
-                            trailing: const Icon(Icons.chevron_right),
-                            onTap: () => Navigator.of(context).push(
-                              MaterialPageRoute(builder: (_) => LearnDetailScreen(article: a)),
-                            ),
-                          ),
-                        ))
-                    .toList(),
+              data: (articles) => GridView.builder(
+                shrinkWrap: true,
+                physics: const NeverScrollableScrollPhysics(),
+                itemCount: articles.length,
+                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: 2,
+                  mainAxisSpacing: 10,
+                  crossAxisSpacing: 10,
+                  childAspectRatio: 1.35,
+                ),
+                itemBuilder: (context, i) {
+                  final a = articles[i];
+                  return ScenarioCard(
+                    icon: whatIfIcon(a.id),
+                    title: whatIfTitle(a),
+                    onTap: () => Navigator.of(context).push(
+                      MaterialPageRoute(builder: (_) => LearnDetailScreen(article: a)),
+                    ),
+                  );
+                },
               ),
             ),
             const SizedBox(height: 24),

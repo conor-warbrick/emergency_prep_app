@@ -110,22 +110,31 @@ class _OfflinePackScreenState extends ConsumerState<OfflinePackScreen> {
                   ),
                 const SizedBox(height: 12),
                 const DisclaimerText('Sample content only. Not for emergency use.'),
+                if (_saved) ...[
+                  const SizedBox(height: 10),
+                  TextButton(
+                    onPressed: () => Navigator.of(context).popUntil((r) => r.isFirst),
+                    child: const Text('Back to home'),
+                  ),
+                ],
               ],
             ),
           ),
           bottomNavigationBar: ScreenFooterAction(
             label: _saved ? 'Saved for offline use' : 'Save offline pack',
-            onPressed: () async {
-              await LocalStore.saveOfflinePackSnapshot({
-                'area': area,
-                'scenario': scenario.name,
-                'guide': guide,
-                'phrases': phrases,
-                'plan': planText,
-                'savedAt': DateTime.now().toIso8601String(),
-              });
-              setState(() => _saved = true);
-            },
+            onPressed: _saved
+                ? null
+                : () async {
+                    await LocalStore.saveOfflinePackSnapshot({
+                      'area': area,
+                      'scenario': scenario.name,
+                      'guide': guide,
+                      'phrases': phrases,
+                      'plan': planText,
+                      'savedAt': DateTime.now().toIso8601String(),
+                    });
+                    setState(() => _saved = true);
+                  },
           ),
         );
       }),
